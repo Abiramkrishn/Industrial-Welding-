@@ -1,0 +1,516 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { company, quoteHref } from '../data/site';
+
+const stats = [
+  { value: 10, label: 'Product Ranges', icon: 'Boxes' },
+  { value: 8, label: 'Workshop Services', icon: 'Cog' },
+  { value: 8, label: 'Material Options', icon: 'Layers' },
+];
+---
+
+<section class="hero-card hero-home" data-hero transition:name="hero-card" aria-labelledby="hero-title">
+  <!-- Sparks layer for the whole card: above the footage, beneath the text, buttons and stats card -->
+  <canvas class="hero-home__sparks" aria-hidden="true"></canvas>
+  <div class="hero-home__content">
+    <div class="hero-brandline hero-in" style="--hd:0">
+      <ul class="hero-brandline__trades" role="list" aria-label={company.tagline}>
+        {company.tagline.split('|').map((t) => <li>{t.trim()}</li>)}
+      </ul>
+    </div>
+    <h1 id="hero-title" class="display hero-home__title">
+      <span class="mask"><span class="mask__inner" style="--hd:1">Precision in Steel.</span></span>
+      <span class="mask"><span class="mask__inner text-gradient" style="--hd:2">Strength in Every Connection.</span></span>
+    </h1>
+    <div class="hero-home__copy hero-in" style="--hd:4">
+      <p>
+        Al Quwah Al Alyah Steel &amp; Welding W.Shop LLC is your trusted partner for industrial fasteners, steel
+        products, machining and fabrication solutions in Sharjah, UAE.
+      </p>
+      <p>
+        From standard fasteners to customized bolt requirements and precision workshop services, we are committed to
+        providing quality products and dependable solutions that meet your project requirements.
+      </p>
+    </div>
+    <div class="btn-row hero-in" style="--hd:5">
+      <a class="btn btn--primary" href="/products-services/">
+        <Icon name="Plus" size={18} class="icon--plus" />
+        Explore Our Products
+      </a>
+      <a class="btn btn--ghost" href={quoteHref}>
+        Request a Quotation
+        <Icon name="ArrowRight" size={17} class="icon--arrow" />
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-home__media" data-hero-media>
+    <div class="hero-home__img">
+      <Photo
+        name="hero-cut"
+        alt="Angle grinder cutting a steel bolt held in a vise, sparks flying"
+        sizes="(max-width: 1100px) 100vw, 50vw"
+        position="58% 50%"
+        priority
+      />
+      <!-- Real workshop footage; loaded after the page is ready, never with reduced motion or data saver. -->
+      <video
+        class="hero-home__video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        disablepictureinpicture
+        aria-hidden="true"
+        tabindex="-1"
+        data-src-lg="/video/hero-cut-1280.mp4"
+        data-src-sm="/video/hero-cut-800.mp4"
+      ></video>
+    </div>
+    <p class="hero-home__badge">
+      <Icon name="MapPin" size={15} />
+      {company.address.line}, UAE
+    </p>
+    <button class="hero-home__vbtn" type="button" data-hero-video-toggle aria-pressed="false" aria-label="Pause background motion" hidden>
+      <Icon name="Pause" size={16} class="vbtn__pause" />
+      <Icon name="Play" size={16} class="vbtn__play" />
+    </button>
+  </div>
+
+  <div class="hero-stats" role="list">
+    {
+      stats.map((s, i) => (
+        <div class="hero-stats__item" role="listitem">
+          <p class="hero-stats__value">
+            <span data-count={s.value} data-delay={700 + i * 120}>
+              {s.value}
+            </span>
+          </p>
+          <p class="hero-stats__label">
+            {s.label} <Icon name={s.icon} size={14} />
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .hero-home {
+    --r: var(--radius-xl);
+    --pad: clamp(24px, 4vw, 56px);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    width: var(--hero-w);
+    /* Fill one screen on any display: short laptop screens included */
+    min-height: clamp(540px, calc(100svh - 2 * var(--hero-inset)), 1000px);
+    container-type: inline-size;
+    --stats-h: clamp(98px, 15svh, 132px);
+    margin: var(--hero-inset) auto 0;
+    border-radius: var(--r);
+    /* Dark fill everywhere except under the white stats card: anything painted beneath it
+       shows as a hairline along the card's anti-aliased rounded edge. */
+    background:
+      radial-gradient(80% 70% at 0% 100%, rgb(203 24 30 / 0.26), transparent 66%),
+      radial-gradient(45% 40% at 18% 0%, rgb(203 24 30 / 0.1), transparent 70%),
+      linear-gradient(var(--hero), var(--hero)) left top / calc(55% + 1px) 100% no-repeat,
+      linear-gradient(var(--hero), var(--hero)) left top / 100% calc(100% - var(--stats-h) + var(--r)) no-repeat;
+    color: var(--on-dark);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-home__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(12px, 2.4svh, 24px);
+    padding: clamp(96px, 14svh, 132px) var(--pad) clamp(26px, 6svh, 72px);
+    padding-left: max(var(--pad-min, 24px), calc(var(--gutter) - var(--hero-inset)), calc((100cqw - var(--container)) / 2));
+    position: relative;
+    z-index: 2;
+  }
+  /* Trades line (replaces the generic dot + tracked-caps eyebrow) */
+  .hero-brandline {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+  .hero-brandline__trades {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgb(255 255 255 / 0.8);
+  }
+  .hero-brandline__trades li {
+    display: inline-flex;
+    align-items: center;
+  }
+  .hero-brandline__trades li + li::before {
+    content: '';
+    width: 1px;
+    height: 0.95em;
+    margin-inline: 14px;
+    background: rgb(255 90 96 / 0.6);
+  }
+  .hero-home__title {
+    color: #fff;
+    margin-top: clamp(2px, 1svh, 10px);
+    font-size: clamp(2.3rem, min(4.35vw, 7.6svh), 5rem);
+  }
+  .mask {
+    display: block;
+  }
+  .mask__inner {
+    display: inline-block;
+  }
+  .hero-home__copy {
+    display: grid;
+    gap: 10px;
+    max-width: 560px;
+    color: var(--on-dark-muted);
+    font-size: 0.97rem;
+    line-height: 1.6;
+  }
+  .hero-home__copy p:first-child {
+    color: #e9e2db;
+  }
+  .hero-home .btn-row {
+    margin-top: 8px;
+  }
+
+  .hero-home__media {
+    position: relative;
+    min-height: 100%;
+  }
+  .hero-home__img {
+    position: absolute;
+    /* Stop just behind the stats card's top corner (see background note above) */
+    inset: 0 0 calc(var(--stats-h) - var(--r)) 0;
+    overflow: hidden;
+  }
+  .hero-home__img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, var(--hero) 0%, rgb(22 23 25 / 0.55) 12%, transparent 38%),
+      linear-gradient(180deg, rgb(22 23 25 / 0.55) 0%, transparent 22%);
+    pointer-events: none;
+  }
+  .hero-home__badge {
+    position: absolute;
+    left: 28px;
+    bottom: calc(var(--stats-h, 132px) + 22px);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #fff;
+    background: rgb(22 23 25 / 0.55);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .hero-home__badge :global(.icon) {
+    color: var(--brand-bright);
+  }
+  .hero-home__video,
+  .hero-home__sparks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-home__content {
+    cursor: default;
+  }
+  .hero-home__video {
+    object-fit: cover;
+    object-position: 58% 50%;
+    opacity: 0;
+    transition: opacity 1.1s var(--ease-out);
+  }
+  .hero-home__media.is-video .hero-home__video {
+    opacity: 1;
+  }
+  /* Own stacking context so the whole photo/video stack sits below the sparks layer */
+  .hero-home__img {
+    z-index: 0;
+  }
+  .hero-home__img::after {
+    z-index: 1;
+  }
+  .hero-home__sparks {
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-home__media {
+    cursor: crosshair;
+  }
+  .hero-home__badge,
+  .hero-home__vbtn {
+    cursor: default;
+  }
+  .hero-home__badge {
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .hero-home__badge:hover {
+    background: rgb(22 23 25 / 0.75);
+    box-shadow: inset 0 0 0 1px rgb(255 90 96 / 0.5);
+  }
+  .hero-home__badge:hover :global(.icon) {
+    animation: pin-hop 0.6s var(--ease-out);
+  }
+  @keyframes pin-hop {
+    40% {
+      transform: translateY(-4px);
+    }
+  }
+  .hero-home__vbtn {
+    position: absolute;
+    right: 24px;
+    bottom: calc(var(--stats-h, 132px) + 18px);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    color: #fff;
+    background: rgb(22 23 25 / 0.55);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      transform 0.3s var(--ease-out);
+  }
+  .hero-home__vbtn[hidden] {
+    display: none;
+  }
+  .hero-home__vbtn:hover {
+    background: var(--brand);
+  }
+  .hero-home__vbtn:active {
+    transform: scale(0.92);
+  }
+  .hero-home__vbtn :global(.icon) {
+    grid-area: 1 / 1;
+  }
+  .hero-home__vbtn :global(.vbtn__play),
+  .hero-home__vbtn[aria-pressed='true'] :global(.vbtn__pause) {
+    display: none;
+  }
+  .hero-home__vbtn[aria-pressed='true'] :global(.vbtn__play) {
+    display: block;
+  }
+
+  /* Notched stats card */
+  .hero-stats {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    width: 45%;
+    height: var(--stats-h);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    padding: clamp(14px, 2.8svh, 26px) 8px clamp(10px, 2svh, 18px) 30px;
+    background: var(--bg);
+    color: var(--ink);
+    border-top-left-radius: var(--r);
+  }
+  .hero-stats::before,
+  .hero-stats::after {
+    content: '';
+    position: absolute;
+    width: var(--r);
+    height: var(--r);
+    background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), var(--bg) var(--r));
+    pointer-events: none;
+  }
+  .hero-stats::before {
+    right: 0;
+    bottom: 100%;
+  }
+  .hero-stats::after {
+    right: 100%;
+    bottom: 0;
+  }
+  .hero-stats__item {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding-inline: 12px;
+    text-align: center;
+  }
+  .hero-stats__item + .hero-stats__item {
+    border-left: 1px solid var(--line);
+  }
+  .hero-stats__value {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, min(3.6vw, 5.6svh), 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-stats__plus {
+    color: var(--brand);
+  }
+  .hero-stats__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  /* Stats: numbers in brand red; on hover they deepen and the icon turns like a tool */
+  .hero-stats__item {
+    position: relative;
+  }
+  .hero-stats__value,
+  .hero-stats__label {
+    transition: color 0.3s ease;
+  }
+  .hero-stats__value {
+    transition:
+      color 0.3s ease,
+      transform 0.4s var(--ease-out);
+  }
+  .hero-stats__label :global(.icon) {
+    color: var(--brand);
+    transition:
+      transform 0.6s var(--ease-out),
+      color 0.3s ease;
+  }
+  .hero-stats__item:hover .hero-stats__value {
+    color: var(--brand-hover);
+    transform: translateY(-2px);
+  }
+  .hero-stats__item:hover .hero-stats__label {
+    color: var(--ink);
+  }
+  .hero-stats__item:hover .hero-stats__label :global(.icon) {
+    color: var(--brand);
+    transform: rotate(90deg);
+  }
+
+  /* Entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Short, soft entrance: every frame of it reads as a finished layout (no clipped text,
+       and the stats card's white shape is in place from the first frame). */
+    :global(html.js) .hero-in,
+    :global(html.js) .mask__inner {
+      animation: hero-rise 0.8s var(--ease-out) both;
+      animation-delay: calc(var(--hd) * 70ms + 40ms);
+    }
+    :global(html.js) .hero-home__img :global(img) {
+      animation: hero-img 1.4s var(--ease-out) both;
+    }
+    :global(html.js) .hero-stats__item {
+      animation: hero-rise 0.7s var(--ease-out) both;
+      animation-delay: 0.3s;
+    }
+    :global(html.js) .hero-stats__item:nth-child(2) {
+      animation-delay: 0.37s;
+    }
+    :global(html.js) .hero-stats__item:nth-child(3) {
+      animation-delay: 0.44s;
+    }
+    :global(html.js) .hero-home__badge {
+      animation: hero-rise 0.7s var(--ease-out) 0.5s both;
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @keyframes hero-img {
+    from {
+      transform: scale(1.12);
+      filter: brightness(0.5);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .hero-home {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      background:
+        radial-gradient(90% 50% at 0% 60%, rgb(203 24 30 / 0.24), transparent 66%),
+        radial-gradient(60% 30% at 20% 0%, rgb(203 24 30 / 0.1), transparent 70%),
+        linear-gradient(var(--hero), var(--hero)) left top / 100% calc(100% - var(--stats-h) + var(--r)) no-repeat;
+    }
+    .hero-home__content {
+      padding: 118px var(--pad) 40px;
+      gap: 20px;
+    }
+    .hero-home__title {
+      font-size: clamp(2.3rem, 6.4vw, 4.2rem);
+    }
+    .hero-home__copy {
+      max-width: 640px;
+    }
+    .hero-home__media {
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+    .hero-home__img::after {
+      background: linear-gradient(180deg, var(--hero) 0%, transparent 26%);
+    }
+    .hero-stats {
+      left: 0;
+      width: auto;
+      border-top-right-radius: var(--r);
+      padding: 24px 6px 20px;
+    }
+    .hero-stats::before,
+    .hero-stats::after {
+      display: none;
+    }
+    .hero-home__badge {
+      left: var(--pad);
+    }
+  }
+  @media (max-width: 767px) {
+    .hero-home__media {
+      aspect-ratio: 4 / 3.4;
+    }
+  }
+  @media (max-width: 479px) {
+    .hero-stats {
+      --stats-h: 112px;
+    }
+    .hero-stats__item {
+      padding-inline: 6px;
+    }
+    .hero-stats__label {
+      font-size: 0.72rem;
+    }
+    .hero-stats__label :global(.icon) {
+      display: none;
+    }
+    .hero-home__media {
+      aspect-ratio: 1 / 1.05;
+    }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import * as lucide from 'lucide-static';
+import { siWhatsapp } from 'simple-icons';
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+  strokeWidth?: number;
+  label?: string;
+}
+
+const { name, size = 20, class: className = '', strokeWidth = 1.75, label } = Astro.props;
+
+let svg = '';
+if (name === 'WhatsApp') {
+  svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="${siWhatsapp.path}"/></svg>`;
+} else {
+  const raw = (lucide as Record<string, unknown>)[name];
+  if (typeof raw !== 'string') throw new Error(`Icon "${name}" not found in lucide-static`);
+  svg = raw;
+}
+
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
+
+svg = svg
+  .replace(/\s*class="[^"]*"/, '')
+  .replace(/\s*width="24"/, '')
+  .replace(/\s*height="24"/, '')
+  .replace(/stroke-width="2"/, `stroke-width="${strokeWidth}"`)
+  .replace('<svg', `<svg class="icon ${className}" width="${size}" height="${size}" ${a11y}`)
+  .replace(/\n\s*/g, ' ');
+---
+
+<Fragment set:html={svg} />

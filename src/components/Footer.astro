@@ -1,0 +1,191 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { company, nav } from '../data/site';
+import { productCategories } from '../data/products';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo tone="dark" size="lg" />
+        <p class="small muted">
+          Industrial fasteners, steel products, machining and fabrication solutions in Sharjah, UAE.
+        </p>
+        <div class="footer__social">
+          <a class="round-btn" href={company.whatsapp.url} target="_blank" rel="noopener" aria-label="WhatsApp">
+            <Icon name="WhatsApp" size={18} />
+          </a>
+          <a class="round-btn" href={`tel:${company.phone.tel}`} aria-label="Call us">
+            <Icon name="Phone" size={18} />
+          </a>
+          <a class="round-btn" href={`mailto:${company.email}`} aria-label="Email us">
+            <Icon name="Mail" size={18} />
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-label="Footer">
+        <h2 class="footer__title">Company</h2>
+        <ul role="list">
+          {nav.map((n) => <li><a class="link-u" href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__title">Products</h2>
+        <ul role="list">
+          {
+            productCategories.slice(0, 5).map((p) => (
+              <li>
+                <a class="link-u" href={p.href}>
+                  {p.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2 class="footer__title">Contact</h2>
+        <ul role="list" class="footer__contact">
+          <li><Icon name="MapPin" size={17} /><span>{company.address.line}, {company.address.city}, UAE</span></li>
+          <li><Icon name="Smartphone" size={17} /><a class="link-u" href={`tel:${company.phone.tel}`}>{company.phone.display}</a></li>
+          <li><Icon name="Phone" size={17} /><a class="link-u" href={`tel:${company.landline.tel}`}>{company.landline.display}</a></li>
+          <li><Icon name="Mail" size={17} /><a class="link-u" href={`mailto:${company.email}`}>{company.email}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {year} {company.name}</p>
+      <span class="footer__sep" aria-hidden="true"></span>
+      <p>{company.address.line}, {company.address.city}, United Arab Emirates</p>
+      <a class="link-u footer__credits" href="/credits/">Photo credits</a>
+    </div>
+  </div>
+  <div class="footer__giant" aria-hidden="true">Al Quwah Al Alyah</div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(64px, 8vw, 104px);
+    border-top: 1px solid var(--line);
+    /* White through the link columns, warming to a soft brand-red glow behind the wordmark */
+    background:
+      radial-gradient(60% 55% at 50% 100%, rgb(203 24 30 / 0.16), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg) 42%, #fdf0f0 66%, #fbdcdd 100%);
+  }
+  .footer__top {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 720px) {
+    .footer__top {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1080px) {
+    .footer__top {
+      grid-template-columns: 1.4fr 0.8fr 1.1fr 1.3fr;
+      gap: 56px;
+    }
+  }
+  .footer__brand {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+    max-width: 340px;
+  }
+  .footer__social {
+    display: flex;
+    gap: 8px;
+  }
+  .footer__title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+
+
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .footer__col ul {
+    display: grid;
+    gap: 10px;
+  }
+  .footer__col .link-u {
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .footer__contact li {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 12px;
+    align-items: start;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .footer__contact li :global(.icon) {
+    margin-top: 3px;
+    color: var(--brand-deep);
+  }
+  .footer__contact .link-u {
+    justify-self: start;
+  }
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: clamp(48px, 6vw, 80px);
+    padding-block: 26px;
+    /* On the red-tinted lower footer: a red hairline and darker text so both stay visible */
+    border-top: 1px solid rgb(203 24 30 / 0.18);
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+  .footer__sep {
+    width: 1px;
+    height: 14px;
+    background: rgb(203 24 30 / 0.25);
+  }
+  .footer__credits {
+    margin-left: auto;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .footer__giant {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(3rem, 11.6vw, 11.5rem);
+    line-height: 0.8;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    text-align: center;
+    color: transparent;
+    background: linear-gradient(180deg, rgb(203 24 30 / 0.34) 0%, rgb(203 24 30 / 0.14) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* Deliberately runs off the bottom edge (half-visible wordmark) */
+    margin-bottom: -0.07em;
+    user-select: none;
+    pointer-events: none;
+  }
+  @media (max-width: 719px) {
+    .footer__sep {
+      display: none;
+    }
+    .footer__credits {
+      margin-left: 0;
+    }
+  }
+</style>

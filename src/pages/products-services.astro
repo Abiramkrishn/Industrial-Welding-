@@ -1,0 +1,547 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import { products, materials, finishes } from '../data/products';
+import { services } from '../data/services';
+import { quoteHref } from '../data/site';
+
+const subnav = [
+  { href: '#products', label: 'Product Range' },
+  { href: '#materials', label: 'Materials & Finishes' },
+  { href: '#workshop', label: 'Workshop Services' },
+  { href: '#custom', label: 'Customized Requirements' },
+];
+---
+
+<BaseLayout
+  title="Products & Services"
+  description="Hex bolts, stud bolts, foundation & anchor bolts, shear studs, nuts, washers, screws, U-bolts and threaded bars in SS 304/316, carbon & alloy steel — plus lathe, milling, grinding, threading and flange workshop services in Sharjah."
+>
+  <PageHero
+    eyebrow="Products & Services"
+    title="Industrial Fasteners, Steel Products &amp; <em>Workshop Services</em>"
+    image="stud-bolts"
+    imageAlt="Threaded stud bolts with nuts"
+    next="#products"
+  >
+    <p>
+      Explore our extensive range of industrial fastening products, customized steel components and engineering workshop
+      services in Sharjah, UAE.
+    </p>
+    <p>
+      We provide products in different materials, grades, finishes and specifications to meet your project and
+      industrial requirements.
+    </p>
+  </PageHero>
+
+  <nav class="subnav" aria-label="On this page" data-scrollspy>
+    <div class="subnav__track" data-scrollspy-track>
+      {
+        subnav.map((s) => (
+          <a href={s.href}>{s.label}</a>
+        ))
+      }
+    </div>
+  </nav>
+
+  <!-- Product range -->
+  <section class="section range" id="products" aria-labelledby="range-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Products</p>
+          <h2 id="range-title" class="h2" data-reveal style="--d:80ms">Our Product Range</h2>
+        </div>
+        <p class="lead muted" data-reveal style="--d:160ms">
+          Industrial fastening products in different materials, grades, finishes and specifications. Select any product
+          to send an enquiry with it pre-filled.
+        </p>
+      </div>
+
+      <div class="range__grid">
+        {
+          products.map((p, i) => (
+            <article class:list={['pcard', i < 2 && 'pcard--lg']} id={p.slug} data-reveal style={`--d:${(i % 4) * 70}ms`}>
+              <div class="pcard__media media media--zoom">
+                <Photo
+                  name={p.image}
+                  alt={p.alt}
+                  sizes={i < 2 ? '(max-width: 767px) 100vw, 600px' : '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 300px'}
+                />
+                <span class="pcard__num">{p.number}</span>
+              </div>
+              <div class="pcard__body">
+                <h3 class="h4 pcard__title">{p.title}</h3>
+                <p class="pcard__desc small">{p.description}</p>
+                <ul role="list" class="pcard__chips">
+                  {p.specs.slice(0, i < 2 ? 7 : 4).map((s) => (
+                    <li class="chip">{s}</li>
+                  ))}
+                  {p.specs.length > (i < 2 ? 7 : 4) && (
+                    <li class="chip chip--more">+{p.specs.length - (i < 2 ? 7 : 4)}</li>
+                  )}
+                </ul>
+                <a class="pcard__cta" href={`/contact/?product=${p.slug}#enquiry`}>
+                  Enquire about {p.title.split(/[,&]/)[0].trim()}
+                  <Icon name="ArrowUpRight" size={16} />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Materials & finishes -->
+  <section class="section section--tight materials" id="materials" aria-labelledby="materials-title">
+    <div class="container">
+      <div class="materials__card" data-reveal="scale">
+        <div class="materials__intro">
+          <p class="eyebrow on-dark">Materials &amp; Surface Finishes</p>
+          <h2 id="materials-title" class="h2">Materials &amp; Surface Finishes</h2>
+          <p>We offer different material options depending on product type and specification.</p>
+        </div>
+
+        <div class="materials__block">
+          <h3 class="materials__label">Materials</h3>
+          <ul role="list" class="mat-grid" data-stagger="50">
+            {
+              materials.map((m) => (
+                <li class="mat" data-reveal>
+                  <span class={`swatch swatch--${m.tone}`} aria-hidden="true">
+                    {m.short}
+                  </span>
+                  <span class="mat__name">{m.name}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="materials__block">
+          <h3 class="materials__label">Surface Finishes</h3>
+          <ul role="list" class="fin-grid" data-stagger="70">
+            {
+              finishes.map((f) => (
+                <li class="fin" data-reveal>
+                  <span class={`fin__swatch finish--${f.tone}`} aria-hidden="true" />
+                  <span class="fin__name">{f.name}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshop services -->
+  <section class="section workshop" id="workshop" aria-labelledby="workshop-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Workshop Services</p>
+          <h2 id="workshop-title" class="h2" data-reveal style="--d:80ms">
+            Professional Machining, Fabrication &amp; Workshop Services
+          </h2>
+        </div>
+        <p class="lead muted" data-reveal style="--d:160ms">
+          Our workshop offers a range of metalworking and machining services designed to support industrial, engineering
+          and fabrication requirements.
+        </p>
+      </div>
+
+      <ul role="list" class="svc-cards">
+        {
+          services.map((s, i) => (
+            <li class="svc" data-reveal style={`--d:${(i % 4) * 80}ms`}>
+              <div class="svc__media media media--zoom">
+                <Photo name={s.image} alt={s.alt} sizes="(max-width: 599px) 100vw, (max-width: 1023px) 50vw, 300px" />
+              </div>
+              <div class="svc__body">
+                <div class="svc__head">
+                  <span class="icon-tile">
+                    <Icon name={s.icon} size={20} />
+                  </span>
+                  <span class="svc__num">{s.number}</span>
+                </div>
+                <h3 class="h4">{s.title}</h3>
+                <p class="small">{s.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand id="custom" eyebrow="Customized Requirements" title="Need a Customized Fastener or Special Component?" image="drawing" imageAlt="Technical engineering drawing">
+    <p>
+      We understand that every project may have different technical requirements. We support customized foundation
+      bolts, anchor bolts and other fastening components according to customer drawings, dimensions and specifications.
+    </p>
+    <p style="margin-top:12px">
+      Share your drawings, material requirements and quantities with our team to discuss your requirements.
+    </p>
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="/contact/?product=custom#enquiry">
+        Send Your Enquiry <Icon name="Send" size={17} class="icon--arrow" />
+      </a>
+      <a class="btn btn--ghost" href={quoteHref}>Request a Quotation</a>
+    </Fragment>
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  .stack {
+    display: grid;
+    gap: 18px;
+  }
+
+  /* Sticky sub-navigation */
+  .subnav {
+    position: sticky;
+    top: 12px;
+    z-index: 80;
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(28px, 4vw, 48px);
+    padding-inline: var(--gutter);
+    transition: top 0.45s var(--ease-out);
+    pointer-events: none;
+  }
+  :global(html[data-nav='shown']) .subnav {
+    top: 88px;
+  }
+  .subnav__track {
+    display: flex;
+    gap: 4px;
+    max-width: 100%;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.86);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow:
+      0 12px 30px -14px rgb(17 17 17 / 0.25),
+      inset 0 0 0 1px var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+  .subnav__track::-webkit-scrollbar {
+    display: none;
+  }
+  .subnav a {
+    flex: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    transition:
+      color 0.25s ease,
+      background-color 0.3s ease;
+  }
+  .subnav a:hover {
+    color: var(--ink);
+    background: var(--panel);
+  }
+  .subnav a.is-active {
+    color: #fff;
+    background: var(--ink);
+  }
+
+  /* Product cards */
+  .range {
+    padding-top: clamp(64px, 8vw, 112px);
+  }
+  .range__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .pcard {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    overflow: hidden;
+    scroll-margin-top: 150px;
+    transition:
+      transform 0.45s var(--ease-out),
+      box-shadow 0.45s var(--ease-out);
+  }
+  .pcard:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .pcard:target {
+    box-shadow:
+      0 0 0 2px var(--brand),
+      var(--shadow-md);
+  }
+  .pcard--lg {
+    grid-column: span 6;
+  }
+  .pcard__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+  }
+  .pcard--lg .pcard__media {
+    aspect-ratio: 16 / 9;
+  }
+  .pcard__num {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.9);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+  .pcard__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    padding: 22px 22px 20px;
+  }
+  .pcard--lg .pcard__body {
+    padding: 28px;
+  }
+  .pcard__title {
+    font-size: 1.2rem;
+  }
+  .pcard--lg .pcard__title {
+    font-size: 1.55rem;
+  }
+  .pcard__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pcard__chips .chip {
+    background: #fff;
+  }
+  .chip--more {
+    color: var(--muted);
+  }
+  .pcard__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .pcard__cta :global(.icon) {
+    transition: transform 0.4s var(--ease-out);
+    color: var(--brand-deep);
+  }
+  .pcard__cta:hover :global(.icon) {
+    transform: translate(3px, -3px);
+  }
+  .pcard__cta:hover {
+    color: var(--brand-deep);
+  }
+  @media (max-width: 1023px) {
+    .pcard {
+      grid-column: span 6;
+    }
+    .pcard--lg {
+      grid-column: span 12;
+    }
+  }
+  @media (max-width: 599px) {
+    .pcard,
+    .pcard--lg {
+      grid-column: span 12;
+    }
+  }
+
+  /* Materials & finishes */
+  .materials__card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 4vw, 56px) clamp(32px, 5vw, 72px);
+    padding: clamp(32px, 5vw, 72px);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(60% 70% at 0% 0%, rgb(203 24 30 / 0.16), transparent 60%),
+      var(--hero);
+    color: var(--on-dark-muted);
+  }
+  .materials__intro {
+    grid-row: span 2;
+    display: grid;
+    gap: 18px;
+    align-content: start;
+  }
+  .materials__intro .h2 {
+    color: #fff;
+  }
+  .materials__label {
+    margin-bottom: 14px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--on-dark-muted);
+  }
+  .mat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .mat {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    transition:
+      background-color 0.3s ease,
+      transform 0.4s var(--ease-out);
+  }
+  .mat:hover {
+    background: rgb(255 255 255 / 0.09);
+    transform: translateY(-2px);
+  }
+  .mat__name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #f0e9e2;
+  }
+  .fin-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .fin {
+    display: grid;
+    gap: 12px;
+    padding: 10px 10px 16px;
+    border-radius: var(--radius-md);
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .fin:hover {
+    transform: translateY(-2px);
+  }
+  .fin__swatch {
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      inset 0 -6px 14px rgb(0 0 0 / 0.25);
+  }
+  .fin__name {
+    padding-inline: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #f0e9e2;
+  }
+
+  @media (max-width: 1023px) {
+    .materials__card {
+      grid-template-columns: 1fr;
+    }
+    .materials__intro {
+      grid-row: auto;
+    }
+  }
+  @media (max-width: 599px) {
+    .mat-grid,
+    .fin-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Workshop services */
+  .svc-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .svc {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    overflow: hidden;
+    transition:
+      transform 0.45s var(--ease-out),
+      box-shadow 0.45s var(--ease-out);
+  }
+  .svc:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .svc:hover .icon-tile {
+    background: var(--brand);
+    color: var(--ink);
+  }
+  .svc__media {
+    aspect-ratio: 4 / 3;
+  }
+  .svc__body {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding: 20px 22px 24px;
+  }
+  .svc__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: -42px;
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .svc__head .icon-tile {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--panel);
+    box-sizing: content-box;
+  }
+  .svc__num {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding-top: 30px;
+  }
+  .svc .h4 {
+    font-size: 1.15rem;
+  }
+  @media (max-width: 1023px) {
+    .svc-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .svc-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

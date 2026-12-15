@@ -1,0 +1,245 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  image: string;
+  imageAlt: string;
+  imagePosition?: string;
+  next?: string;
+}
+
+const { eyebrow, title, subtitle, image, imageAlt, imagePosition = 'center', next = '#content' } = Astro.props;
+---
+
+<section class="hero-card page-hero" data-hero transition:name="hero-card" aria-labelledby="page-title">
+  <div class="page-hero__content">
+    <nav class="page-hero__crumbs hero-in" style="--hd:0" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <Icon name="ChevronRight" size={14} />
+      <span aria-current="page">{eyebrow}</span>
+    </nav>
+    <h1 id="page-title" class="h1 page-hero__title">
+      <span class="mask"><span class="mask__inner" style="--hd:1" set:html={title} /></span>
+    </h1>
+    {subtitle && <p class="page-hero__subtitle hero-in" style="--hd:2">{subtitle}</p>}
+    <div class="page-hero__text hero-in" style="--hd:3">
+      <slot />
+    </div>
+    {
+      Astro.slots.has('actions') && (
+        <div class="btn-row hero-in" style="--hd:4">
+          <slot name="actions" />
+        </div>
+      )
+    }
+  </div>
+  <div class="page-hero__media">
+    <div class="page-hero__img">
+      <Photo name={image} alt={imageAlt} sizes="(max-width: 899px) 100vw, 50vw" position={imagePosition} priority />
+    </div>
+  </div>
+  <div class="page-hero__notch">
+    <a class="page-hero__down" href={next} aria-label="Scroll to content">
+      <Icon name="ArrowRight" size={20} />
+    </a>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    --r: var(--radius-xl);
+    --pad: clamp(24px, 4vw, 56px);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    width: var(--hero-w);
+    min-height: clamp(460px, 82svh, 780px);
+    container-type: inline-size;
+    margin: var(--hero-inset) auto 0;
+    border-radius: var(--r);
+    background:
+      radial-gradient(70% 70% at 0% 100%, rgb(203 24 30 / 0.1), transparent 65%),
+      var(--hero);
+    color: var(--on-dark);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .page-hero__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(14px, 2.4svh, 22px);
+    padding: clamp(100px, 16svh, 136px) var(--pad) clamp(30px, 7svh, 72px);
+    padding-left: max(24px, calc(var(--gutter) - var(--hero-inset)), calc((100cqw - var(--container)) / 2));
+    position: relative;
+    z-index: 2;
+  }
+  .page-hero__crumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--on-dark-muted);
+  }
+  .page-hero__crumbs a:hover {
+    color: #fff;
+  }
+  .page-hero__crumbs [aria-current] {
+    color: var(--brand-tint);
+  }
+  .page-hero__title {
+    color: #fff;
+    font-size: clamp(2.3rem, min(5vw, 7.4svh), 4.6rem);
+  }
+  .page-hero__title :global(em) {
+    font-style: normal;
+    background: var(--gradient-headline);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .mask {
+    display: block;
+  }
+  .mask__inner {
+    display: inline-block;
+  }
+  .page-hero__subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: #efe7df;
+    max-width: 560px;
+  }
+  .page-hero__text {
+    display: grid;
+    gap: 12px;
+    max-width: 540px;
+    color: var(--on-dark-muted);
+  }
+  .page-hero__media {
+    position: relative;
+  }
+  .page-hero__img {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .page-hero__img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, var(--hero) 0%, rgb(22 23 25 / 0.5) 12%, transparent 40%),
+      linear-gradient(180deg, rgb(22 23 25 / 0.5) 0%, transparent 24%);
+  }
+  .page-hero__notch {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    padding: 14px 0 0 14px;
+    background: var(--bg);
+    border-top-left-radius: var(--r);
+  }
+  .page-hero__notch::before,
+  .page-hero__notch::after {
+    content: '';
+    position: absolute;
+    width: var(--r);
+    height: var(--r);
+    background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), var(--bg) var(--r));
+  }
+  .page-hero__notch::before {
+    right: 0;
+    bottom: 100%;
+  }
+  .page-hero__notch::after {
+    right: 100%;
+    bottom: 0;
+  }
+  .page-hero__down {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--ink);
+    transition:
+      transform 0.4s var(--ease-out),
+      background-color 0.3s;
+  }
+  .page-hero__down :global(.icon) {
+    transform: rotate(90deg);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .page-hero__down:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+  .page-hero__down:hover :global(.icon) {
+    transform: rotate(90deg) translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .page-hero .hero-in {
+      animation: ph-rise 0.8s var(--ease-out) both;
+      animation-delay: calc(var(--hd) * 70ms + 40ms);
+    }
+    :global(html.js) .page-hero .mask__inner {
+      animation: ph-rise 0.8s var(--ease-out) both;
+      animation-delay: 110ms;
+    }
+    :global(html.js) .page-hero__img :global(img) {
+      animation: ph-img 1.4s var(--ease-out) both;
+    }
+    :global(html.js) .page-hero__down {
+      animation: ph-rise 0.7s var(--ease-out) 0.4s both;
+    }
+  }
+  @keyframes ph-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @media (max-width: 767px) {
+    .page-hero__media {
+      aspect-ratio: 16 / 11;
+    }
+  }
+  @keyframes ph-img {
+    from {
+      transform: scale(1.12);
+      filter: brightness(0.5);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .page-hero {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .page-hero__content {
+      padding: 112px var(--pad) 36px;
+    }
+    .page-hero__media {
+      aspect-ratio: 16 / 8;
+    }
+    .page-hero__img::after {
+      background: linear-gradient(180deg, var(--hero) 0%, transparent 30%);
+    }
+    .page-hero__down {
+      width: 54px;
+      height: 54px;
+    }
+  }
+</style>

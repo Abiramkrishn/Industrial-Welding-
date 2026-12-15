@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import { products } from '../data/products';
+import { services } from '../data/services';
+---
+
+<form class="form form--full" action="/send-enquiry.php" method="post" enctype="multipart/form-data" data-ajax-form>
+  <input type="hidden" name="_form" value="Product / Service Enquiry" />
+  <input type="hidden" name="_started" value="" />
+  <div class="form__hp" aria-hidden="true">
+    <label for="ef-website">Website</label>
+    <input id="ef-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="form__grid">
+    <div class="field">
+      <label for="ef-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+      <input id="ef-name" name="name" type="text" autocomplete="name" placeholder="Your name" required minlength="2" data-label="Full name" aria-describedby="ef-name-err" />
+      <p class="field__error" id="ef-name-err" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="ef-company">Company Name</label>
+      <input id="ef-company" name="company" type="text" autocomplete="organization" placeholder="Your company" data-label="Company name" aria-describedby="ef-company-err" />
+      <p class="field__error" id="ef-company-err" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="ef-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+      <input id="ef-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required data-label="Email address" aria-describedby="ef-email-err" />
+      <p class="field__error" id="ef-email-err" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="ef-phone">Contact Number <span class="req" aria-hidden="true">*</span></label>
+      <input id="ef-phone" name="phone" type="tel" autocomplete="tel" placeholder="+971 5X XXX XXXX" required pattern="[0-9\s\+\(\)\-]{7,20}" data-label="Contact number" data-pattern-message="Please enter a valid phone number." aria-describedby="ef-phone-err" />
+      <p class="field__error" id="ef-phone-err" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="ef-product">Product / Service Required <span class="req" aria-hidden="true">*</span></label>
+      <div class="select">
+        <select id="ef-product" name="product" required data-preselect data-label="A product or service" aria-describedby="ef-product-err">
+          <option value="" disabled selected>Select a product or service</option>
+          <optgroup label="Products">
+            {products.map((p) => <option value={p.title} data-slug={p.slug}>{p.title}</option>)}
+          </optgroup>
+          <optgroup label="Workshop Services">
+            {services.map((s) => <option value={s.title}>{s.title}</option>)}
+          </optgroup>
+          <optgroup label="Other">
+            <option value="Customized Fastener / Special Component" data-slug="custom">Customized Fastener / Special Component</option>
+            <option value="Multiple / Other">Multiple / Other</option>
+          </optgroup>
+        </select>
+        <Icon name="ChevronDown" size={18} />
+      </div>
+      <p class="field__error" id="ef-product-err" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="ef-grade">Material / Grade Specification</label>
+      <input id="ef-grade" name="grade" type="text" placeholder="e.g. SS 316, ASTM A193 B7, HDG" data-label="Material / grade" />
+      <p class="field__error" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="ef-qty">Required Quantity</label>
+      <input id="ef-qty" name="quantity" type="text" inputmode="text" placeholder="e.g. 500 pcs" data-label="Quantity" />
+      <p class="field__error" aria-live="polite"></p>
+    </div>
+    <div class="field field--full">
+      <label for="ef-message">Message / Project Details <span class="req" aria-hidden="true">*</span></label>
+      <textarea id="ef-message" name="message" rows="5" placeholder="Sizes, dimensions, finish, delivery location, timeline…" required minlength="10" data-label="Message" aria-describedby="ef-message-err"></textarea>
+      <p class="field__error" id="ef-message-err" aria-live="polite"></p>
+    </div>
+    <div class="field field--full">
+      <span class="field__label" id="ef-file-label">Upload Drawing or Reference File <span class="muted">(Optional)</span></span>
+      <label class="dropzone" data-dropzone for="ef-file">
+        <input id="ef-file" name="attachment" type="file" accept=".pdf,.dwg,.dxf,.step,.stp,.jpg,.jpeg,.png,.zip" aria-labelledby="ef-file-label" aria-describedby="ef-file-hint" />
+        <span class="dropzone__icon"><Icon name="FileUp" size={22} /></span>
+        <span class="dropzone__text">
+          <strong>Drop your file here or <u>browse</u></strong>
+          <span id="ef-file-hint">PDF, DWG, DXF, STEP, JPG, PNG or ZIP — up to 10 MB</span>
+        </span>
+        <span class="dropzone__file">
+          <Icon name="Paperclip" size={16} />
+          <span data-file-name></span>
+          <button type="button" class="dropzone__clear" data-file-clear aria-label="Remove file"><Icon name="X" size={16} /></button>
+        </span>
+      </label>
+      <p class="field__error" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="form__footer">
+    <button class="btn btn--dark form__submit" type="submit">
+      <span class="form__submit-label">Send Enquiry</span>
+      <Icon name="Send" size={17} class="icon--arrow" />
+      <span class="form__spinner" aria-hidden="true"></span>
+    </button>
+    <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+  </div>
+</form>

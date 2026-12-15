@@ -1,0 +1,435 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import BleedRow from '../components/BleedRow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import { coreValues, capabilities } from '../data/company';
+
+const finishesChips = [
+  'Stainless Steel',
+  'Carbon Steel',
+  'Black Finish',
+  'Electro-Galvanized',
+  'Hot-Dip Galvanized',
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description="Al Quwah Al Alyah Steel & Welding W.Shop LLC is a Sharjah-based company specializing in industrial fasteners, steel products, machining and fabrication services."
+>
+  <PageHero
+    eyebrow="About Us"
+    title="About<br /><em>Al Quwah Al Alyah</em>"
+    subtitle="Your Trusted Partner for Steel Fasteners, Machining & Fabrication in Sharjah, UAE."
+    image="workshop"
+    imageAlt="Metalworking workshop with machines"
+  >
+    <p>
+      Delivering industrial fastening products and workshop solutions with a commitment to quality, customer
+      satisfaction and dependable service.
+    </p>
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="/contact/">
+        Get in Touch <Icon name="ArrowRight" size={17} class="icon--arrow" />
+      </a>
+      <a class="btn btn--ghost" href="/products-services/">Our Products</a>
+    </Fragment>
+  </PageHero>
+
+  <!-- Company overview -->
+  <section class="section overview" id="content" aria-labelledby="overview-title">
+    <div class="container overview__grid">
+      <div class="overview__text">
+        <p class="eyebrow" data-reveal>Company Overview</p>
+        <h2 id="overview-title" class="h2" data-reveal style="--d:80ms">
+          A Commitment to Quality &amp; Customer Satisfaction
+        </h2>
+        <div class="prose" data-reveal style="--d:160ms">
+          <p class="lead overview__lead">
+            Al Quwah Al Alyah Steel &amp; Welding W.Shop LLC is a Sharjah-based company specializing in industrial
+            fasteners, steel products, machining and fabrication services.
+          </p>
+          <p>
+            We offer a wide range of fastening solutions, including stud bolts, anchor bolts, foundation bolts, U-bolts,
+            threaded bars, hex bolts, nuts, washers and other industrial components.
+          </p>
+          <p>
+            Our products are available in different material grades and finishes, including stainless steel, carbon
+            steel, black finish, electro-galvanized and hot-dip galvanized options, depending on product availability and
+            specifications.
+          </p>
+          <p>
+            Alongside product supply, we provide workshop services such as machining, fabrication, lathe works, milling,
+            surface grinding, threading and cutting.
+          </p>
+          <p>
+            We have a dedicated team of technical and commercial staff who are always available to understand customer
+            requirements and provide suitable solutions.
+          </p>
+        </div>
+      </div>
+
+      <div class="overview__visual">
+        <div class="overview__img overview__img--a media media--zoom" data-reveal="clip" style="--clip-r: 20px">
+          <Photo name="lathe-closeup" alt="Lathe turning a steel component" sizes="(max-width: 899px) 90vw, 36vw" />
+        </div>
+        <div class="overview__img overview__img--b media media--zoom" data-reveal="clip" style="--d:200ms; --clip-r: 20px">
+          <Photo name="hex-bolts" alt="Industrial hex bolts" sizes="(max-width: 899px) 50vw, 20vw" />
+        </div>
+        <div class="overview__chips" data-reveal style="--d:320ms">
+          <p class="overview__chips-title">Grades &amp; finishes</p>
+          <ul role="list">
+            {finishesChips.map((c) => <li class="chip">{c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & vision -->
+  <section class="section section--tight mv" aria-label="Mission and vision">
+    <div class="container mv__grid" data-stagger="120">
+      <article class="mv__card mv__card--dark" data-reveal>
+        <span class="mv__icon"><Icon name="Target" size={26} /></span>
+        <h2 class="h3">Our Mission</h2>
+        <p>
+          To provide dependable industrial fastening products and engineering workshop services through quality-focused
+          operations, customer-oriented support and a commitment to meeting technical requirements.
+        </p>
+        <span class="mv__hex" aria-hidden="true"></span>
+      </article>
+      <article class="mv__card" data-reveal>
+        <span class="mv__icon"><Icon name="Eye" size={26} /></span>
+        <h2 class="h3">Our Vision</h2>
+        <p>
+          To establish Al Quwah Al Alyah as a recognized and reliable name in the steel fasteners and engineering
+          workshop industry, building long-term business relationships through consistent service and quality.
+        </p>
+        <span class="mv__hex" aria-hidden="true"></span>
+      </article>
+    </div>
+  </section>
+
+  <!-- Core values -->
+  <section class="section values" aria-labelledby="values-title">
+    <div class="container values__grid">
+      <div class="values__aside">
+        <div class="values__sticky">
+          <p class="eyebrow" data-reveal>Values</p>
+          <h2 id="values-title" class="h2" data-reveal style="--d:80ms">Our Core Values</h2>
+          <div class="values__img media" data-reveal="clip" style="--d:160ms; --clip-r: 20px">
+            <Photo name="calipers" alt="Caliper measuring a machined metal part" sizes="(max-width: 899px) 90vw, 34vw" />
+          </div>
+        </div>
+      </div>
+      <ol role="list" class="values__list" data-stagger="90">
+        {
+          coreValues.map((v, i) => (
+            <li class="value" data-reveal>
+              <span class="value__num">0{i + 1}</span>
+              <span class="icon-tile value__icon">
+                <Icon name={v.icon} size={20} />
+              </span>
+              <div class="value__body">
+                <h3 class="h4">{v.title}</h3>
+                <p>{v.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="section caps" aria-labelledby="caps-title">
+    <BleedRow image="fabrication" alt="Steel fabrication and welding" side="left">
+      <p class="eyebrow">What We Do</p>
+      <h2 id="caps-title" class="h2">Our Capabilities</h2>
+      <ul role="list" class="caps__list">
+        {
+          capabilities.map((c) => (
+            <li>
+              <span class="caps__check">
+                <Icon name="Check" size={14} strokeWidth={2.5} />
+              </span>
+              {c}
+            </li>
+          ))
+        }
+      </ul>
+      <a class="link-u" href="/products-services/">
+        Explore Products &amp; Services <Icon name="ArrowUpRight" size={16} />
+      </a>
+    </BleedRow>
+  </section>
+
+  <CtaBand eyebrow="Get in Touch" title="Let's Build a Stronger Business Relationship" image="hands-parts" imageAlt="Gloved hands holding metal parts">
+    <p>
+      Whether you require industrial fasteners, customized bolts or workshop machining services, Al Quwah Al Alyah is
+      ready to support your requirements.
+    </p>
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="/contact/">
+        Get in Touch <Icon name="ArrowRight" size={17} class="icon--arrow" />
+      </a>
+    </Fragment>
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  /* Overview */
+  .overview__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+  .overview__text {
+    display: grid;
+    gap: 22px;
+  }
+  .overview__lead {
+    color: var(--ink);
+  }
+  .overview__visual {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .overview__img {
+    border-radius: var(--radius-lg);
+  }
+  .overview__img--a {
+    grid-column: 1 / 11;
+    grid-row: 1;
+    aspect-ratio: 4 / 4.6;
+  }
+  .overview__img--b {
+    grid-column: 7 / 13;
+    grid-row: 1;
+    align-self: end;
+    aspect-ratio: 1;
+    margin-bottom: -48px;
+    border: 8px solid #fff;
+    border-radius: 26px;
+    box-shadow: var(--shadow-lg);
+    z-index: 2;
+  }
+  .overview__chips {
+    grid-column: 1 / 8;
+    grid-row: 2;
+    margin-top: 24px;
+    display: grid;
+    gap: 10px;
+  }
+  .overview__chips-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .overview__chips ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  @media (max-width: 899px) {
+    .overview__grid {
+      grid-template-columns: 1fr;
+    }
+    .overview__visual {
+      margin-top: 8px;
+    }
+    .overview__chips {
+      grid-column: 1 / -1;
+      margin-top: 64px;
+    }
+  }
+
+  /* Mission & vision */
+  .mv {
+    padding-top: 0;
+  }
+  .mv__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .mv__card {
+    position: relative;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    min-height: 340px;
+    padding: clamp(28px, 4vw, 52px);
+    border-radius: var(--radius-xl);
+    background: var(--panel);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .mv__card p {
+    font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+    line-height: 1.6;
+    max-width: 520px;
+    color: var(--ink-2);
+  }
+  .mv__card--dark {
+    background:
+      radial-gradient(70% 80% at 100% 0%, rgb(203 24 30 / 0.2), transparent 60%),
+      var(--hero);
+  }
+  .mv__card--dark .h3 {
+    color: #fff;
+  }
+  .mv__card--dark p {
+    color: #d8d0c8;
+  }
+  .mv__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 28px;
+    border-radius: 16px;
+    background: var(--brand);
+    color: var(--ink);
+  }
+  .mv__hex {
+    position: absolute;
+    right: -60px;
+    bottom: -70px;
+    z-index: -1;
+    width: 260px;
+    aspect-ratio: 1;
+    clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
+    background: rgb(17 17 17 / 0.04);
+    transition: transform 1.2s var(--ease-out);
+  }
+  .mv__card--dark .mv__hex {
+    background: rgb(255 255 255 / 0.04);
+  }
+  .mv__card:hover .mv__hex {
+    transform: rotate(60deg);
+  }
+  @media (max-width: 767px) {
+    .mv__grid {
+      grid-template-columns: 1fr;
+    }
+    .mv__card {
+      min-height: 0;
+    }
+  }
+
+  /* Values */
+  .values__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 6vw, 96px);
+  }
+  .values__sticky {
+    position: sticky;
+    top: 110px;
+    display: grid;
+    gap: 22px;
+  }
+  .values__img {
+    margin-top: 12px;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+  }
+  .values__list {
+    display: grid;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+  .value {
+    display: grid;
+    grid-template-columns: 56px 48px 1fr;
+    gap: 20px;
+    align-items: start;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.5s var(--ease-out);
+  }
+  .value__num {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.6rem;
+    color: #c4c7cc;
+    transition: color 0.3s ease;
+    padding-top: 8px;
+  }
+  .value__body {
+    display: grid;
+    gap: 8px;
+  }
+  .value__body .h4 {
+    font-size: 1.35rem;
+  }
+  .value:hover {
+    padding-left: 12px;
+  }
+  .value:hover .value__num {
+    color: var(--brand);
+  }
+  .value:hover .value__icon {
+    background: var(--brand);
+    color: var(--ink);
+  }
+  @media (max-width: 899px) {
+    .values__grid {
+      grid-template-columns: 1fr;
+    }
+    .values__sticky {
+      position: static;
+    }
+  }
+  @media (max-width: 520px) {
+    .value {
+      grid-template-columns: 44px 1fr;
+    }
+    .value__num {
+      display: none;
+    }
+  }
+
+  /* Capabilities */
+  .caps {
+    padding-top: calc(var(--space-section) * 0.5);
+  }
+  .caps__list {
+    display: grid;
+    gap: 2px;
+    margin: 4px 0 8px;
+  }
+  .caps__list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.08rem;
+    color: var(--ink);
+  }
+  .caps__check {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--ink);
+  }
+  .caps .link-u {
+    justify-self: start;
+  }
+</style>

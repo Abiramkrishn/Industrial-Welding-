@@ -1,0 +1,70 @@
+---
+import Photo from './Photo.astro';
+
+interface Props {
+  image: string;
+  alt: string;
+  side?: 'left' | 'right';
+  id?: string;
+}
+const { image, alt, side = 'left', id } = Astro.props;
+---
+
+<div class:list={['bleed-row bleed-grid', `bleed-row--${side}`]} id={id}>
+  <div class="bleed-row__media media media--zoom" data-reveal="clip" style={`--clip-r: 0px`}>
+    <Photo name={image} alt={alt} sizes="(max-width: 899px) 100vw, 55vw" parallax />
+  </div>
+  <div class="bleed-row__body" data-reveal={side === 'left' ? 'right' : 'left'} style="--d:150ms">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .bleed-row {
+    align-items: center;
+    row-gap: 36px;
+  }
+  .bleed-row__media {
+    aspect-ratio: 16 / 10.5;
+  }
+  .bleed-row--left .bleed-row__media {
+    grid-column: full-start / mid;
+    margin-right: clamp(28px, 4vw, 64px);
+    border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+  }
+  .bleed-row--left .bleed-row__body {
+    grid-column: mid / content-end;
+  }
+  .bleed-row--right .bleed-row__media {
+    grid-column: mid / full-end;
+    margin-left: clamp(28px, 4vw, 64px);
+    border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+    order: 2;
+  }
+  .bleed-row--right .bleed-row__body {
+    grid-column: content-start / mid;
+    order: 1;
+  }
+  .bleed-row__body {
+    display: grid;
+    gap: 18px;
+    max-width: 460px;
+  }
+  @media (max-width: 899px) {
+    .bleed-row--left .bleed-row__media,
+    .bleed-row--right .bleed-row__media {
+      grid-column: content-start / full-end;
+      margin: 0;
+      border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+      order: 1;
+      aspect-ratio: 4 / 3;
+      min-height: 0;
+    }
+    .bleed-row--left .bleed-row__body,
+    .bleed-row--right .bleed-row__body {
+      grid-column: content-start / content-end;
+      order: 2;
+      max-width: none;
+    }
+  }
+</style>

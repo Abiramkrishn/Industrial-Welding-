@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { nav } from '../data/site';
+---
+
+<BaseLayout title="Page Not Found" description="The page you are looking for could not be found.">
+  <section class="hero-card nf" data-hero transition:name="hero-card" aria-labelledby="nf-title">
+    <div class="nf__inner">
+      <p class="nf__code" aria-hidden="true">404</p>
+      <h1 id="nf-title" class="h1">This page could not be found</h1>
+      <p class="nf__text">
+        The page may have moved, or the link may be incorrect. Try one of the pages below, or contact our team.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/">
+          Back to Home <Icon name="ArrowRight" size={17} class="icon--arrow" />
+        </a>
+        <a class="btn btn--ghost" href="/contact/">Contact Us</a>
+      </div>
+      <ul role="list" class="nf__links">
+        {nav.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+  <div class="nf__spacer" id="content"></div>
+</BaseLayout>
+
+<style>
+  .nf {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--hero-w);
+    min-height: clamp(560px, 86svh, 780px);
+    margin: var(--hero-inset) auto 0;
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(50% 60% at 50% 100%, rgb(203 24 30 / 0.22), transparent 70%),
+      var(--hero);
+    color: var(--on-dark-muted);
+    text-align: center;
+    overflow: hidden;
+  }
+  .nf__inner {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+    padding: 140px var(--gutter) 80px;
+    max-width: 760px;
+  }
+  .nf__code {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(6rem, 18vw, 13rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    background: var(--gradient-headline);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .nf .h1 {
+    color: #fff;
+  }
+  .nf__text {
+    max-width: 520px;
+  }
+  .nf .btn-row {
+    justify-content: center;
+  }
+  .nf__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 20px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+  .nf__links a {
+    color: var(--on-dark);
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+  }
+  .nf__links a:hover {
+    border-color: var(--brand);
+  }
+  .nf__spacer {
+    height: clamp(48px, 8vw, 96px);
+  }
+</style>

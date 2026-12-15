@@ -1,0 +1,121 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  items: { name: string; icon: string }[];
+  reverse?: boolean;
+  speed?: number;
+  label?: string;
+}
+const { items, reverse = false, speed = 42, label } = Astro.props;
+---
+
+<div class:list={['marquee', reverse && 'marquee--reverse']} style={`--speed:${speed}s`} aria-label={label} role={label ? 'region' : undefined}>
+  <div class="marquee__track">
+    <ul role="list" class="marquee__group">
+      {
+        items.map((it) => (
+          <li class="marquee__tile">
+            <span class="marquee__icon">
+              <Icon name={it.icon} size={20} />
+            </span>
+            {it.name}
+          </li>
+        ))
+      }
+    </ul>
+    <ul role="list" class="marquee__group" aria-hidden="true">
+      {
+        items.map((it) => (
+          <li class="marquee__tile">
+            <span class="marquee__icon">
+              <Icon name={it.icon} size={20} />
+            </span>
+            {it.name}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .marquee {
+    --gap: 12px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee__track {
+    display: flex;
+    gap: var(--gap);
+    width: max-content;
+    animation: marquee var(--speed) linear infinite;
+  }
+  .marquee--reverse .marquee__track {
+    animation-direction: reverse;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+  .marquee__group {
+    display: flex;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+  }
+  .marquee__tile {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    height: 76px;
+    padding: 0 28px 0 16px;
+    border-radius: var(--radius-md);
+    background: var(--panel);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    transition: background-color 0.3s ease;
+  }
+  .marquee__tile:hover {
+    background: var(--panel-2);
+  }
+  .marquee__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--brand-deep);
+    box-shadow: var(--shadow-sm);
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-50% - var(--gap) / 2));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      width: min(100% - 2 * var(--gutter), var(--container));
+      margin-inline: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .marquee--reverse {
+      display: none;
+    }
+    .marquee__track {
+      animation: none;
+      width: auto;
+    }
+    .marquee__group {
+      flex-wrap: wrap;
+    }
+    .marquee__group[aria-hidden] {
+      display: none;
+    }
+  }
+</style>

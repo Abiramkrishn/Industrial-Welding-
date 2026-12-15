@@ -1,0 +1,111 @@
+---
+import { emblem } from '../data/logo';
+
+interface Props {
+  /** light = for dark backgrounds (white emblem); dark = for light backgrounds (card colours). */
+  tone?: 'light' | 'dark';
+  size?: 'md' | 'lg';
+  class?: string;
+}
+const { tone = 'light', size = 'md', class: className = '' } = Astro.props;
+---
+
+<a
+  href="/"
+  class:list={['logo', `logo--${tone}`, `logo--${size}`, className]}
+  aria-label="Al Quwah Al Alyah Steel &amp; Welding W.Shop LLC – Home"
+>
+  <svg class="logo__emblem" viewBox={emblem.viewBox} aria-hidden="true" focusable="false">
+    <path fill="currentColor" fill-rule="evenodd" d={emblem.mark}></path>
+    <path fill="currentColor" d={emblem.lettering}></path>
+  </svg>
+  <span class="logo__text">
+    <span class="logo__name">Al Quwah Al Alyah</span>
+    <span class="logo__sub">Steel &amp; Welding W.Shop LLC</span>
+  </span>
+</a>
+
+<style>
+  .logo {
+    --logo-h: 54px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1;
+    flex: none;
+  }
+  .logo--lg {
+    --logo-h: 78px;
+    gap: 16px;
+  }
+  .logo__emblem {
+    flex: none;
+    height: var(--logo-h);
+    width: auto;
+    aspect-ratio: 682 / 611;
+    transition:
+      height 0.4s var(--ease-out),
+      transform 0.5s var(--ease-out);
+  }
+  .logo:hover .logo__emblem {
+    transform: scale(1.04);
+  }
+  .logo__text {
+    display: grid;
+    gap: 5px;
+  }
+  .logo__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+  }
+  .logo--lg .logo__name {
+    font-size: 1.18rem;
+  }
+  /* Trade line under the name: an engineered semi-condensed face in normal case
+     (replaces tiny letter-spaced caps). */
+  .logo__sub {
+    font-family: var(--font-mark);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+  .logo--lg .logo__sub {
+    font-size: 1.02rem;
+  }
+
+  /* On dark surfaces: reversed (white) emblem */
+  .logo--light {
+    color: #fff;
+  }
+  .logo--light .logo__sub {
+    color: var(--on-dark-muted);
+  }
+
+  /* On light surfaces: the business-card colours (grey emblem, red name) */
+  .logo--dark .logo__emblem {
+    color: var(--steel);
+  }
+  .logo--dark .logo__name {
+    color: var(--brand);
+  }
+  .logo--dark .logo__sub {
+    color: var(--steel);
+  }
+
+  @media (max-width: 480px) {
+    .logo {
+      --logo-h: 44px;
+      gap: 10px;
+    }
+    .logo__name {
+      font-size: 0.9rem;
+    }
+    .logo__sub {
+      font-size: 0.8rem;
+    }
+  }
+</style>

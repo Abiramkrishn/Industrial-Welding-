@@ -1,0 +1,474 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import BleedRow from '../components/BleedRow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import { equipment, workshopCapabilities, qualityApproach } from '../data/company';
+import { quoteHref } from '../data/site';
+---
+
+<BaseLayout
+  title="Machinery & Workshop Infrastructure"
+  description="Our Sharjah workshop is equipped with lathe machines, metalworking and press equipment supporting lathe machining, milling, surface grinding, cutting, threading, fabrication and punch & die works."
+>
+  <PageHero
+    eyebrow="Machinery & Infrastructure"
+    title="Our Machinery &amp; <em>Workshop Infrastructure</em>"
+    subtitle="The Right Equipment. Practical Expertise. Reliable Workshop Solutions."
+    image="milling"
+    imageAlt="Milling cutter machining a metal part"
+  >
+    <p>
+      Our workshop in Sharjah is equipped with metalworking machinery that supports machining, fabrication and
+      customized engineering requirements.
+    </p>
+    <p>
+      With a focus on precision, practical execution and customer specifications, our workshop infrastructure enables us
+      to undertake a range of metalworking operations.
+    </p>
+  </PageHero>
+
+  <!-- Workshop overview -->
+  <section class="section overview" id="content" aria-labelledby="ov-title">
+    <div class="container ov__grid">
+      <div class="ov__text">
+        <p class="eyebrow" data-reveal>Workshop Overview</p>
+        <h2 id="ov-title" class="h2" data-reveal style="--d:80ms">Designed to Support Industrial Machining Requirements</h2>
+        <div class="prose" data-reveal style="--d:160ms">
+          <p>
+            At Al Quwah Al Alyah Steel &amp; Welding W.Shop LLC, we understand the importance of having suitable machinery
+            and workshop capabilities to deliver dependable engineering solutions.
+          </p>
+          <p>
+            Our workshop features metalworking equipment, including lathe machines and press equipment, as shown in our
+            company profile.
+          </p>
+          <p>
+            These facilities support our machining and fabrication activities and help us address different customer
+            requirements.
+          </p>
+        </div>
+      </div>
+      <div class="ov__collage">
+        <div class="ov__img ov__img--a media media--zoom" data-reveal="clip" style="--clip-r:20px">
+          <Photo name="threading" alt="Threaded steel components" sizes="(max-width: 899px) 50vw, 26vw" />
+        </div>
+        <div class="ov__img ov__img--b media media--zoom" data-reveal="clip" style="--d:180ms; --clip-r:20px">
+          <Photo name="punch-die" alt="Drilling and punching metal" sizes="(max-width: 899px) 50vw, 26vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipment -->
+  <section class="section equipment" id="equipment" aria-labelledby="eq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Equipment</p>
+        <h2 id="eq-title" class="h2" data-reveal style="--d:80ms">Our Workshop Equipment</h2>
+      </div>
+    </div>
+    <div class="equipment__rows">
+      {
+        equipment.map((e, i) => (
+          <BleedRow image={e.image} alt={e.alt} side={i % 2 === 0 ? 'left' : 'right'} id={`equipment-${i + 1}`}>
+            <span class="eq__num">{e.number}</span>
+            <h3 class="h3">{e.title}</h3>
+            <p class="eq__meta">
+              <Icon name="Cog" size={15} />
+              {e.tags.join(' · ')}
+            </p>
+            <p>{e.text}</p>
+            <div class="eq__nav">
+              <a
+                class="round-btn"
+                href={`#equipment-${i === 0 ? equipment.length : i}`}
+                aria-label="Previous equipment"
+              >
+                <Icon name="ChevronLeft" size={20} />
+              </a>
+              <a
+                class="round-btn"
+                href={`#equipment-${i === equipment.length - 1 ? 1 : i + 2}`}
+                aria-label="Next equipment"
+              >
+                <Icon name="ChevronRight" size={20} />
+              </a>
+            </div>
+          </BleedRow>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="section section--tight capabilities" aria-labelledby="cap-title">
+    <div class="container">
+      <div class="cap__panel" data-reveal="scale">
+        <div class="cap__head">
+          <div class="stack">
+            <p class="eyebrow">Our Workshop Capabilities</p>
+            <h2 id="cap-title" class="h2">Supporting Different Metalworking Operations</h2>
+          </div>
+          <p class="lead muted">Our workshop infrastructure supports a variety of services, including:</p>
+        </div>
+        <ul role="list" class="cap__grid" data-stagger="60">
+          {
+            workshopCapabilities.map((c, i) => (
+              <li class="cap" data-reveal>
+                <span class="icon-tile">
+                  <Icon name={c.icon} size={20} />
+                </span>
+                <span class="cap__name">{c.name}</span>
+                <span class="cap__num">0{i + 1}</span>
+              </li>
+            ))
+          }
+          <li data-reveal>
+            <a class="cap cap--cta" href={quoteHref}>
+              <span class="icon-tile icon-tile--ink">
+                <Icon name="ArrowUpRight" size={20} />
+              </span>
+              <span class="cap__name">Request a Quotation</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality -->
+  <section class="section quality" id="quality" aria-labelledby="q-title">
+    <div class="container q__grid">
+      <div class="q__aside">
+        <div class="q__sticky">
+          <p class="eyebrow" data-reveal>Quality-Focused Operations</p>
+          <h2 id="q-title" class="h2" data-reveal style="--d:80ms">Attention to Every Component</h2>
+          <p data-reveal style="--d:140ms">
+            We understand that machining and fabrication require attention to dimensions, specifications and customer
+            expectations.
+          </p>
+          <div class="q__img media" data-reveal="clip" style="--d:200ms; --clip-r:20px">
+            <Photo name="drawing" alt="Technical drawing and measuring tools" sizes="(max-width: 899px) 90vw, 36vw" />
+          </div>
+        </div>
+      </div>
+      <div class="q__steps">
+        <p class="q__intro" data-reveal>Our approach focuses on:</p>
+        <div class="timeline" data-timeline>
+          <span class="timeline__line" aria-hidden="true"><span class="timeline__fill"></span></span>
+          <ol role="list" class="timeline__list">
+          {
+            qualityApproach.map((q, i) => (
+              <li class="timeline__step" data-step data-reveal>
+                <span class="timeline__dot" aria-hidden="true">
+                  <Icon name="Check" size={14} strokeWidth={2.6} />
+                </span>
+                <span class="timeline__num">Step 0{i + 1}</span>
+                <p class="timeline__text">{q}</p>
+              </li>
+            ))
+          }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Have a Special Machining or Fabrication Requirement?" image="lathe-closeup" imageAlt="Lathe machining a steel part">
+    <p>Our team is ready to discuss your project requirements and identify suitable workshop solutions.</p>
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href={quoteHref}>
+        Discuss Your Requirement <Icon name="ArrowRight" size={17} class="icon--arrow" />
+      </a>
+      <a class="btn btn--ghost" href="/contact/">Contact Us</a>
+    </Fragment>
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  .stack {
+    display: grid;
+    gap: 18px;
+  }
+
+  /* Overview */
+  .ov__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+  .ov__text {
+    display: grid;
+    gap: 22px;
+  }
+  .ov__collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .ov__img {
+    border-radius: var(--radius-lg);
+    aspect-ratio: 3 / 4;
+  }
+  .ov__img--b {
+    margin-top: 72px;
+  }
+  @media (max-width: 899px) {
+    .ov__grid {
+      grid-template-columns: 1fr;
+    }
+    .ov__img--b {
+      margin-top: 40px;
+    }
+  }
+
+  /* Equipment rows */
+  .equipment {
+    padding-top: calc(var(--space-section) * 0.4);
+  }
+  .equipment__rows {
+    display: grid;
+    gap: clamp(72px, 10vw, 140px);
+  }
+  .eq__num {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--brand-deep);
+  }
+  .eq__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: -8px;
+    font-size: 0.85rem;
+    color: #8c9097;
+  }
+  .eq__nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  /* Capabilities panel */
+  .cap__panel {
+    display: grid;
+    gap: clamp(32px, 4vw, 48px);
+    padding: clamp(28px, 5vw, 64px);
+    border-radius: var(--radius-xl);
+    background: var(--panel);
+  }
+  .cap__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 24px 48px;
+    align-items: end;
+  }
+  .cap__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    height: 100%;
+    min-height: 170px;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out);
+  }
+  .cap:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .cap:hover .icon-tile:not(.icon-tile--ink) {
+    background: var(--brand);
+    color: var(--ink);
+  }
+  .cap__name {
+    margin-top: auto;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .cap__num {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .cap--cta {
+    background: var(--brand);
+  }
+  .icon-tile--ink {
+    background: var(--ink);
+    color: var(--brand-bright);
+  }
+  .cap--cta:hover .icon-tile {
+    transform: rotate(45deg);
+  }
+  @media (max-width: 1023px) {
+    .cap__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cap__head {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 420px) {
+    .cap__grid {
+      grid-template-columns: 1fr;
+    }
+    .cap {
+      min-height: 0;
+      gap: 24px;
+    }
+  }
+
+  /* Quality */
+  .q__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+  }
+  .q__sticky {
+    position: sticky;
+    top: 110px;
+    display: grid;
+    gap: 20px;
+  }
+  .q__img {
+    margin-top: 8px;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+  }
+  .q__intro {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .timeline {
+    --progress: 0;
+    position: relative;
+    padding-left: 64px;
+  }
+  .timeline__list {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+  }
+  .timeline__line {
+    position: absolute;
+    left: 19px;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .timeline__fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--brand), #ff8f94);
+    transform-origin: 50% 0;
+    transform: scaleY(var(--progress));
+  }
+  :global(html:not(.js)) .timeline__fill {
+    transform: none;
+  }
+  .timeline__step {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 24px 26px;
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    transition:
+      background-color 0.5s ease,
+      box-shadow 0.5s ease;
+  }
+  .timeline__dot {
+    position: absolute;
+    left: -64px;
+    top: 22px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: #fff;
+    color: transparent;
+    box-shadow: inset 0 0 0 2px var(--line);
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease,
+      box-shadow 0.4s ease,
+      transform 0.5s var(--ease-out);
+  }
+  .timeline__step.is-active .timeline__dot,
+  :global(html:not(.js)) .timeline__dot {
+    background: var(--brand);
+    color: var(--ink);
+    box-shadow: 0 0 0 6px rgb(203 24 30 / 0.15);
+    transform: scale(1.05);
+  }
+  .timeline__step.is-active {
+    background: #fff;
+    box-shadow:
+      var(--shadow-md),
+      inset 0 0 0 1px var(--line);
+  }
+  .timeline__num {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--brand-deep);
+  }
+  .timeline__text {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  @media (max-width: 899px) {
+    .q__grid {
+      grid-template-columns: 1fr;
+    }
+    .q__sticky {
+      position: static;
+    }
+  }
+  @media (max-width: 480px) {
+    .timeline {
+      padding-left: 48px;
+    }
+    .timeline__dot {
+      left: -48px;
+      width: 32px;
+      height: 32px;
+    }
+    .timeline__line {
+      left: 15px;
+    }
+  }
+</style>

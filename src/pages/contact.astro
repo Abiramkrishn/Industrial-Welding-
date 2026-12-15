@@ -1,0 +1,324 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/site';
+
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&z=14&output=embed`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`;
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Contact Al Quwah Al Alyah Steel & Welding W.Shop LLC in Sharjah Industrial Area 13 for industrial fasteners, customized bolts, machining and fabrication. Call or WhatsApp +971 56 822 9717."
+>
+  <PageHero
+    eyebrow="Contact Us"
+    title="Let's Discuss Your <em>Industrial Requirements</em>"
+    image="maintenance"
+    imageAlt="Wrench tightening industrial bolts"
+  >
+    <p>
+      Looking for industrial fasteners, customized bolts, steel products or professional machining and fabrication
+      services?
+    </p>
+    <p>
+      Get in touch with Al Quwah Al Alyah Steel &amp; Welding W.Shop LLC. Our team is ready to assist you with product
+      enquiries, quotations and workshop service requirements.
+    </p>
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="#enquiry">
+        Send an Enquiry <Icon name="ArrowRight" size={17} class="icon--arrow" />
+      </a>
+      <a class="btn btn--ghost" href={company.whatsapp.url} target="_blank" rel="noopener">
+        <Icon name="WhatsApp" size={17} /> WhatsApp Us
+      </a>
+    </Fragment>
+  </PageHero>
+
+  <!-- Contact information -->
+  <section class="section info" id="content" aria-labelledby="info-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Get in Touch</p>
+        <h2 id="info-title" class="h2" data-reveal style="--d:80ms">Contact Information</h2>
+      </div>
+      <div class="info__grid">
+        <ul role="list" class="info__list" data-stagger="70">
+          <li class="info-card info-card--wide" data-reveal>
+            <span class="icon-tile icon-tile--brand"><Icon name="Building" size={20} /></span>
+            <div>
+              <p class="info-card__label">Company Name</p>
+              <p class="info-card__value">{company.name}</p>
+            </div>
+          </li>
+          <li class="info-card" data-reveal>
+            <span class="icon-tile"><Icon name="MapPin" size={20} /></span>
+            <div>
+              <p class="info-card__label">Address</p>
+              <p class="info-card__value">{company.address.full}</p>
+              <a class="link-u info-card__link" href={mapLink} target="_blank" rel="noopener">
+                Get directions <Icon name="ArrowUpRight" size={15} />
+              </a>
+            </div>
+          </li>
+          <li class="info-card" data-reveal>
+            <span class="icon-tile"><Icon name="Phone" size={20} /></span>
+            <div>
+              <p class="info-card__label">Phone / WhatsApp</p>
+              <p class="info-card__value"><a href={`tel:${company.phone.tel}`}>{company.phone.display}</a></p>
+              <p class="info-card__value info-card__value--sub">
+                Office: <a href={`tel:${company.landline.tel}`}>{company.landline.display}</a>
+              </p>
+              <a class="link-u info-card__link" href={company.whatsapp.url} target="_blank" rel="noopener">
+                Message on WhatsApp <Icon name="ArrowUpRight" size={15} />
+              </a>
+            </div>
+          </li>
+          <li class="info-card info-card--wide" data-reveal>
+            <span class="icon-tile"><Icon name="Mail" size={20} /></span>
+            <div>
+              <p class="info-card__label">Email Address</p>
+              <p class="info-card__value"><a href={`mailto:${company.email}`}>{company.email}</a></p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="info__map" data-reveal="clip" style="--d:120ms; --clip-r: 28px">
+          <iframe
+            title="Map showing Sharjah Industrial Area 13"
+            src={mapSrc}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+          <a class="info__map-badge" href={mapLink} target="_blank" rel="noopener">
+            <Icon name="MapPin" size={15} /> {company.address.line}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enquiry -->
+  <section class="section enquiry" id="enquiry" aria-labelledby="enquiry-title">
+    <div class="bleed-grid enquiry__grid">
+      <div class="enquiry__text">
+        <p class="eyebrow" data-reveal>Enquiry</p>
+        <h2 id="enquiry-title" class="h2" data-reveal style="--d:80ms">Request a Product Enquiry or Quotation</h2>
+        <p data-reveal style="--d:140ms">
+          Have a specific product requirement or need customized workshop services? Send us your enquiry with the
+          relevant details. Our team will review your requirements and get in touch.
+        </p>
+
+        <div class="urgent" data-reveal style="--d:220ms">
+          <span class="urgent__icon"><Icon name="Clock" size={22} /></span>
+          <h3 class="h3">Have an Urgent Requirement?</h3>
+          <p>Speak directly with our sales team for product enquiries, specifications and quotation requests.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={`tel:${company.phone.tel}`}>
+              <Icon name="Phone" size={17} /> Call Now
+            </a>
+            <a class="btn btn--wa" href={company.whatsapp.withText('Hello, I have an urgent requirement.')} target="_blank" rel="noopener">
+              <Icon name="WhatsApp" size={17} /> WhatsApp Us
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="enquiry__panel" data-reveal="left" style="--d:120ms">
+        <EnquiryForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Info */
+  .info__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .info__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0;
+  }
+  .info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    transition:
+      transform 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out);
+  }
+  .info-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .info-card--wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+  }
+  .info-card__label {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+
+
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .info-card__value {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .info-card__value a:hover {
+    color: var(--brand-deep);
+  }
+  .info-card__value--sub {
+    margin-top: 4px;
+    font-size: 0.98rem;
+    color: var(--muted);
+  }
+  .info-card__value--sub a {
+    color: var(--ink);
+  }
+  .info-card__link {
+    margin-top: 12px;
+    font-size: 0.85rem;
+  }
+  .info__map {
+    position: relative;
+    min-height: 420px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--panel-2);
+  }
+  .info__map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(0.35) contrast(1.05);
+  }
+  .info__map-badge {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--hero);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.35s var(--ease-out);
+  }
+  .info__map-badge :global(.icon) {
+    color: var(--brand-bright);
+  }
+  .info__map-badge:hover {
+    transform: translateY(-2px);
+  }
+  @media (max-width: 1023px) {
+    .info__grid {
+      grid-template-columns: 1fr;
+    }
+    .info__map {
+      min-height: 360px;
+    }
+  }
+  @media (max-width: 560px) {
+    .info__list {
+      grid-template-columns: 1fr;
+    }
+    .info-card--wide {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* Enquiry */
+  .enquiry {
+    padding-top: calc(var(--space-section) * 0.4);
+  }
+  .enquiry__grid {
+    align-items: start;
+    row-gap: 48px;
+  }
+  .enquiry__text {
+    grid-column: content-start / mid;
+    display: grid;
+    gap: 22px;
+    padding-right: clamp(24px, 5vw, 80px);
+    position: sticky;
+    top: 110px;
+  }
+  .urgent {
+    display: grid;
+    gap: 14px;
+    margin-top: 18px;
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(80% 90% at 100% 0%, rgb(203 24 30 / 0.22), transparent 60%),
+      var(--hero);
+    color: var(--on-dark-muted);
+  }
+  .urgent .h3 {
+    color: #fff;
+  }
+  .urgent__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 0.08);
+    color: var(--brand);
+  }
+  .urgent .btn-row {
+    margin-top: 6px;
+  }
+  .enquiry__panel {
+    grid-column: mid / full-end;
+    padding: clamp(28px, 4vw, 52px) max(var(--gutter), calc((100vw - var(--container)) / 2)) clamp(28px, 4vw, 52px)
+      clamp(28px, 4vw, 52px);
+    border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+    background: var(--panel);
+  }
+  @media (max-width: 1023px) {
+    .enquiry__text {
+      grid-column: content-start / content-end;
+      padding-right: 0;
+      position: static;
+    }
+    .enquiry__panel {
+      grid-column: content-start / full-end;
+      padding-right: var(--gutter);
+    }
+  }
+  .btn--wa {
+    --btn-bg: #117a3e;
+    --btn-fg: #fff;
+  }
+  .btn--wa:hover {
+    --btn-bg: #0e6b36;
+  }
+</style>

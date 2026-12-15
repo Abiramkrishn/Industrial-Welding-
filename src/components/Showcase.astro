@@ -1,0 +1,342 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import type { ProductCategory } from '../data/products';
+
+interface Props {
+  items: ProductCategory[];
+  label: string;
+}
+const { items, label } = Astro.props;
+const total = String(items.length).padStart(2, '0');
+---
+
+<div
+  class="showcase bleed-grid"
+  data-slider
+  data-slides={items.length}
+  data-autoplay="3500"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={label}
+>
+  <div class="showcase__media" data-swipe data-reveal="clip">
+    {
+      items.map((it, i) => (
+        <div
+          class:list={['showcase__slide', i === 0 && 'is-active']}
+          data-slide
+          data-index={i}
+          aria-hidden={i === 0 ? 'false' : 'true'}
+        >
+          <Photo name={it.image} alt={it.alt} sizes="(max-width: 899px) 100vw, 56vw" />
+        </div>
+      ))
+    }
+    <span class="showcase__tag">
+      <Icon name="Hexagon" size={14} /> Industrial Fasteners
+    </span>
+  </div>
+
+  <div class="showcase__body" data-reveal="right" style="--d:160ms">
+    <div class="showcase__count" aria-live="polite">
+      <span class="showcase__num"><span data-current>01</span> / {total}</span>
+      <span class="showcase__bar" data-progress style={`--p:${1 / items.length}`}></span>
+    </div>
+
+    <div class="showcase__texts">
+      {
+        items.map((it, i) => (
+          <article
+            class:list={['showcase__text', i === 0 && 'is-active']}
+            data-slide
+            data-index={i}
+            aria-hidden={i === 0 ? 'false' : 'true'}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${items.length}`}
+          >
+            <h3 class="h3">{it.title}</h3>
+            <p class="showcase__desc">{it.description}</p>
+            <a class="link-u" href={it.href}>
+              View specifications <Icon name="ArrowUpRight" size={16} />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="showcase__controls">
+      <button class="round-btn" type="button" data-prev aria-label="Previous product">
+        <Icon name="ChevronLeft" size={20} />
+      </button>
+      <button class="round-btn" type="button" data-next aria-label="Next product">
+        <Icon name="ChevronRight" size={20} />
+      </button>
+      <div class="showcase__dots" role="group" aria-label="Choose product">
+        {
+          items.map((it, i) => (
+            <button type="button" data-goto={i} aria-label={it.title} aria-current={i === 0 ? 'true' : 'false'} />
+          ))
+        }
+      </div>
+      <button class="showcase__play" type="button" data-autoplay-toggle aria-pressed="false" aria-label="Pause slideshow">
+        <Icon name="Pause" size={16} class="showcase__icon-pause" />
+        <Icon name="Play" size={16} class="showcase__icon-play" />
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .showcase {
+    align-items: center;
+    row-gap: 36px;
+  }
+  .showcase__media {
+    position: relative;
+    grid-column: full-start / mid;
+    margin-right: clamp(28px, 4vw, 72px);
+    aspect-ratio: 16 / 10.5;
+    border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+    overflow: hidden;
+    background: var(--panel-2);
+    touch-action: pan-y;
+  }
+  .showcase__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0s linear 1s;
+  }
+  .showcase__slide.is-active {
+    opacity: 1;
+    z-index: 2;
+    transition: none;
+  }
+  .showcase__slide :global(img) {
+    transition: transform 1.4s var(--ease-out);
+  }
+  .showcase__slide:not(.is-active) :global(img) {
+    transform: scale(1.06);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase[data-dir='next'] .showcase__slide.is-active {
+      animation: wipe-next 1s var(--ease-in-out) both;
+    }
+    .showcase[data-dir='prev'] .showcase__slide.is-active {
+      animation: wipe-prev 1s var(--ease-in-out) both;
+    }
+  }
+  @keyframes wipe-next {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes wipe-prev {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  .showcase__tag {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 22px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgb(22 23 25 / 0.55);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+  .showcase__tag :global(.icon) {
+    color: var(--brand-bright);
+  }
+
+  .showcase__body {
+    grid-column: mid / content-end;
+    display: grid;
+    gap: 26px;
+    max-width: 470px;
+  }
+  .showcase__count {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .showcase__num {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .showcase__num [data-current] {
+    color: var(--ink);
+  }
+  .showcase__bar {
+    position: relative;
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .showcase__bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--brand);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p));
+    transition: transform 0.8s var(--ease-out);
+  }
+  .showcase__texts {
+    display: grid;
+  }
+  .showcase__text {
+    grid-area: 1 / 1;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.5s var(--ease-out),
+      visibility 0s linear 0.5s;
+  }
+  .showcase__text.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.6s ease 0.2s,
+      transform 0.8s var(--ease-out) 0.2s,
+      visibility 0s;
+  }
+  .showcase__text .link-u {
+    justify-self: start;
+  }
+  .showcase__desc {
+    color: var(--text);
+  }
+  .showcase__controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .showcase__dots {
+    display: flex;
+    gap: 6px;
+    margin-left: 14px;
+  }
+  .showcase__dots button {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line);
+    transition:
+      width 0.5s var(--ease-out),
+      background-color 0.3s;
+  }
+  .showcase__dots button::before {
+    content: '';
+    position: absolute;
+    inset: -10px -4px;
+  }
+  .showcase__dots button[aria-current='true'] {
+    width: 26px;
+    background: var(--brand);
+  }
+  /* Autoplay: the active dot fills as a countdown to the next slide. */
+  .showcase__dots button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--brand);
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  .showcase.is-autoplay .showcase__dots button[aria-current='true'] {
+    background: rgb(203 24 30 / 0.22);
+  }
+  .showcase.is-autoplay.is-ticking .showcase__dots button[aria-current='true']::after {
+    opacity: 1;
+    animation: dot-fill var(--autoplay, 3.5s) linear both;
+  }
+  .showcase.is-paused .showcase__dots button::after {
+    animation-play-state: paused;
+  }
+  @keyframes dot-fill {
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  .showcase__play {
+    display: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-left: auto;
+    border-radius: 999px;
+    color: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition:
+      color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.3s var(--ease-out);
+  }
+  :global(html.js) .showcase__play {
+    display: inline-grid;
+  }
+  .showcase__play:hover {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .showcase__play:active {
+    transform: scale(0.92);
+  }
+  .showcase__play :global(.icon) {
+    grid-area: 1 / 1;
+  }
+  .showcase__play :global(.showcase__icon-play),
+  .showcase__play[aria-pressed='true'] :global(.showcase__icon-pause) {
+    display: none;
+  }
+  .showcase__play[aria-pressed='true'] :global(.showcase__icon-play) {
+    display: block;
+  }
+  @media (max-width: 899px) {
+    .showcase__media {
+      grid-column: content-start / full-end;
+      margin: 0;
+      border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+      aspect-ratio: 4 / 3;
+      min-height: 0;
+    }
+    .showcase__tag {
+      left: 18px;
+    }
+    .showcase__body {
+      grid-column: content-start / content-end;
+      max-width: none;
+    }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+---
+
+<form class="form form--quick" action="/send-enquiry.php" method="post" data-ajax-form id="quick-enquiry">
+  <input type="hidden" name="_form" value="Quick Quotation Request" />
+  <input type="hidden" name="_started" value="" />
+  <div class="form__hp" aria-hidden="true">
+    <label for="qf-website">Website</label>
+    <input id="qf-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="field">
+    <label for="qf-name">Full Name</label>
+    <input id="qf-name" name="name" type="text" autocomplete="name" placeholder="Your Name" required minlength="2" data-label="Full name" />
+    <p class="field__error" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="qf-email">Email</label>
+    <input id="qf-email" name="email" type="email" autocomplete="email" placeholder="Your Email" required data-label="Email" />
+    <p class="field__error" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="qf-company">Company Name</label>
+    <input id="qf-company" name="company" type="text" autocomplete="organization" placeholder="Your Company" data-label="Company name" />
+    <p class="field__error" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="qf-message">Message</label>
+    <textarea id="qf-message" name="message" rows="3" placeholder="Tell us about your product requirements, specifications or drawings" required minlength="10" data-label="Message"></textarea>
+    <p class="field__error" aria-live="polite"></p>
+  </div>
+  <button class="btn btn--dark btn--block form__submit" type="submit">
+    <span class="form__submit-label">Request a Quotation</span>
+    <Icon name="ArrowRight" size={17} class="icon--arrow" />
+    <span class="form__spinner" aria-hidden="true"></span>
+  </button>
+  <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+</form>

@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { availableImages } from '../lib/images';
+
+type Credit = { file: string; subject?: string; photographer: string; source: string; url: string; license: string };
+
+const files = import.meta.glob<{ default: Credit[] }>('/src/data/credits.json', { eager: true });
+const all: Credit[] = Object.values(files)[0]?.default ?? [];
+const present = new Set(availableImages());
+const credits = all.filter((c) => present.has(c.file.replace(/\.[^.]+$/, '')));
+---
+
+<BaseLayout title="Photo Credits" description="Credits for the photographs used on this website.">
+  <section class="hero-card cr-hero" data-hero transition:name="hero-card" aria-labelledby="cr-title">
+    <div class="cr-hero__inner">
+      <p class="eyebrow on-dark">Credits</p>
+      <h1 id="cr-title" class="h1">Photo Credits</h1>
+      <p>
+        Photographs on this website are used under the Unsplash and Pexels licences. Thank you to the photographers listed
+        below.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="content">
+    <div class="container">
+      {
+        credits.length ? (
+          <ul role="list" class="cr-list">
+            {credits.map((c) => (
+              <li class="cr-item">
+                <span class="cr-item__subject">{c.subject ?? c.file}</span>
+                <span class="cr-item__by">
+                  Photo by {c.photographer} on{' '}
+                  <a class="link-u" href={c.url} target="_blank" rel="noopener">
+                    {c.source} <Icon name="ArrowUpRight" size={14} />
+                  </a>
+                </span>
+                <span class="chip">{c.license}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="muted">Credits will be listed here.</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cr-hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    width: var(--hero-w);
+    min-height: 440px;
+    margin: var(--hero-inset) auto 0;
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(60% 80% at 0% 100%, rgb(203 24 30 / 0.18), transparent 65%),
+      var(--hero);
+    color: var(--on-dark-muted);
+  }
+  .cr-hero__inner {
+    display: grid;
+    gap: 18px;
+    max-width: 640px;
+    padding: 140px clamp(24px, 4vw, 56px) 56px;
+  }
+  .cr-hero .h1 {
+    color: #fff;
+  }
+  .cr-list {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  .cr-item {
+    display: grid;
+    grid-template-columns: 1.2fr 1.4fr auto;
+    gap: 12px 24px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .cr-item__subject {
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .cr-item__by .link-u {
+    font-weight: 500;
+  }
+  @media (max-width: 720px) {
+    .cr-item {
+      grid-template-columns: 1fr;
+    }
+    .cr-item .chip {
+      justify-self: start;
+    }
+  }
+</style>

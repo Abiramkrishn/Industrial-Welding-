@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+shots/
+*.log
+.env
+.env.*
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+*.local

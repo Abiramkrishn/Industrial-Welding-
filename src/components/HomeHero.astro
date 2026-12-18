@@ -474,8 +474,14 @@ const stats = [
       min-height: 0;
       aspect-ratio: 16 / 9;
     }
+    .hero-home__img {
+      /* Stacked layout: fade the photo itself in from the top (mask) so the red glow behind the
+         text carries on into it. A solid dark overlay here cut the glow off in a hard line. */
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.22) 8%, rgb(0 0 0 / 0.58) 17%, #000 32%);
+      mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.22) 8%, rgb(0 0 0 / 0.58) 17%, #000 32%);
+    }
     .hero-home__img::after {
-      background: linear-gradient(180deg, var(--hero) 0%, transparent 26%);
+      background: none;
     }
     .hero-stats {
       left: 0;

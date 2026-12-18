@@ -234,8 +234,14 @@ const { eyebrow, title, subtitle, image, imageAlt, imagePosition = 'center', nex
     .page-hero__media {
       aspect-ratio: 16 / 8;
     }
+    .page-hero__img {
+      /* Stacked layout: fade the photo itself in from the top (mask) so the red glow behind the
+         text carries on into it. A solid dark overlay here cut the glow off in a hard line. */
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.22) 9%, rgb(0 0 0 / 0.58) 19%, #000 36%);
+      mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.22) 9%, rgb(0 0 0 / 0.58) 19%, #000 36%);
+    }
     .page-hero__img::after {
-      background: linear-gradient(180deg, var(--hero) 0%, transparent 30%);
+      background: none;
     }
     .page-hero__down {
       width: 54px;

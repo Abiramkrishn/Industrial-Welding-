@@ -38,8 +38,7 @@ const jsonLd = {
   telephone: company.phone.tel,
   email: company.email,
   contactPoint: [
-    { '@type': 'ContactPoint', telephone: company.phone.tel, contactType: 'sales', },
-    { '@type': 'ContactPoint', telephone: company.landline.tel, contactType: 'customer service' },
+    { '@type': 'ContactPoint', telephone: company.phone.tel, email: company.email, contactType: 'sales' },
   ],
   image: ogUrl.toString(),
   address: {
@@ -50,7 +49,17 @@ const jsonLd = {
     addressCountry: 'AE',
   },
   areaServed: 'United Arab Emirates',
-  knowsAbout: ['Industrial fasteners', 'Stud bolts', 'Anchor bolts', 'Machining', 'Steel fabrication'],
+  knowsAbout: [
+    'Industrial fasteners',
+    'Stud bolts',
+    'Anchor bolts',
+    'Shear studs',
+    'Concrete anchors',
+    'Nuts and washers',
+    'U-bolts',
+    'Machining',
+    'Steel fabrication',
+  ],
 };
 
 const pageIn = {
@@ -169,9 +178,22 @@ const pageIn = {
       0 14px 30px -10px rgb(17 122 62 / 0.6),
       inset 0 0 0 1px rgb(255 255 255 / 0.15);
     transition:
-      transform 0.4s var(--ease-out),
+      transform 0.5s var(--ease-out),
+      opacity 0.4s ease,
+      visibility 0s,
       gap 0.45s var(--ease-out),
       box-shadow 0.3s ease;
+  }
+  /* Hidden on the first screen; nav.ts adds .is-shown once the visitor scrolls */
+  html.js .wa-fab:not(.is-shown) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(24px) scale(0.85);
+    transition:
+      transform 0.35s ease,
+      opacity 0.25s ease,
+      visibility 0s 0.35s;
   }
   .wa-fab__label {
     max-width: 0;
@@ -188,15 +210,9 @@ const pageIn = {
   .wa-fab:hover .wa-fab__label {
     max-width: 160px;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .wa-fab {
-      animation: wa-in 0.8s 1.2s var(--ease-out) both;
-    }
-    @keyframes wa-in {
-      from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.8);
-      }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .wa-fab:not(.is-shown) {
+      transform: none;
     }
   }
 </style>

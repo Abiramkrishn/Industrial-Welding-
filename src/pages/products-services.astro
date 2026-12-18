@@ -4,12 +4,39 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
-import { products, materials, finishes } from '../data/products';
+import { getImage } from 'astro:assets';
+import { products, materials, finishes, typeGroups } from '../data/products';
 import { services } from '../data/services';
 import { quoteHref } from '../data/site';
+import { img } from '../lib/images';
+
+// Product-type gallery: every type from the company's product sheets, grouped into tabs.
+const groups = await Promise.all(
+  typeGroups.map(async (g) => {
+    const prods = g.products.map((slug) => products.find((p) => p.slug === slug)).filter((p) => !!p);
+    const items = await Promise.all(
+      prods.flatMap((p) => (p.types ?? []).map((t) => ({ ...t, product: p }))).map(async (t) => {
+        const meta = img(t.image);
+        const large = meta ? await getImage({ src: meta, width: 1200, format: 'webp', quality: 84 }) : null;
+        return { ...t, large: large?.src ?? '' };
+      }),
+    );
+    return { ...g, prods, items };
+  }),
+);
+const typeCount = groups.reduce((n, g) => n + g.items.length, 0);
+const groupOf = (slug: string) => groups.find((g) => g.products.includes(slug));
+/** Desktop columns for a gallery panel: the count (5–7) that leaves the fewest empty slots in the last row. */
+const colsFor = (n: number) => {
+  if (n <= 5) return Math.max(n, 4);
+  let best = 6;
+  for (const c of [6, 7, 5]) if ((c - (n % c)) % c < (best - (n % best)) % best) best = c;
+  return best;
+};
 
 const subnav = [
   { href: '#products', label: 'Product Range' },
+  { href: '#types', label: 'Product Types' },
   { href: '#materials', label: 'Materials & Finishes' },
   { href: '#workshop', label: 'Workshop Services' },
   { href: '#custom', label: 'Customized Requirements' },
@@ -18,13 +45,13 @@ const subnav = [
 
 <BaseLayout
   title="Products & Services"
-  description="Hex bolts, stud bolts, foundation & anchor bolts, shear studs, nuts, washers, screws, U-bolts and threaded bars in SS 304/316, carbon & alloy steel — plus lathe, milling, grinding, threading and flange workshop services in Sharjah."
+  description="Hex bolts, stud bolts, foundation & anchor bolts, shear studs, concrete anchors, nuts, washers, hill-side washers, screws, U-bolts and threaded bars in SS 304/316, carbon & alloy steel — plus lathe, milling, grinding, threading and flange workshop services in Sharjah."
 >
   <PageHero
     eyebrow="Products & Services"
     title="Industrial Fasteners, Steel Products &amp; <em>Workshop Services</em>"
     image="stud-bolts"
-    imageAlt="Threaded stud bolts with nuts"
+    imageAlt="Threaded bolts with heavy hex nuts set in concrete"
     next="#products"
   >
     <p>
@@ -76,16 +103,33 @@ const subnav = [
               <div class="pcard__body">
                 <h3 class="h4 pcard__title">{p.title}</h3>
                 <p class="pcard__desc small">{p.description}</p>
-                <ul role="list" class="pcard__chips">
-                  {p.specs.slice(0, i < 2 ? 7 : 4).map((s) => (
-                    <li class="chip">{s}</li>
-                  ))}
-                  {p.specs.length > (i < 2 ? 7 : 4) && (
-                    <li class="chip chip--more">+{p.specs.length - (i < 2 ? 7 : 4)}</li>
-                  )}
-                </ul>
+                {p.types && p.types.length > 0 && (
+                  <a class="pcard__types" href={`#types-${groupOf(p.slug)?.id}`}>
+                    <span class="pcard__thumbs" aria-hidden="true">
+                      {p.types.slice(0, 4).map((t) => (
+                        <span class="pcard__thumb">
+                          <Photo name={t.image} alt="" sizes="40px" widths={[80]} exact />
+                        </span>
+                      ))}
+                    </span>
+                    <span class="pcard__types-text">
+                      {p.types.length > 1 ? `See all ${p.types.length} types` : 'View in the gallery'}
+                    </span>
+                    <Icon name="ArrowDown" size={15} />
+                  </a>
+                )}
+                {p.specs.length > 0 && (
+                  <ul role="list" class="pcard__chips">
+                    {p.specs.slice(0, i < 2 ? 7 : 4).map((s) => (
+                      <li class="chip">{s}</li>
+                    ))}
+                    {p.specs.length > (i < 2 ? 7 : 4) && (
+                      <li class="chip chip--more">+{p.specs.length - (i < 2 ? 7 : 4)}</li>
+                    )}
+                  </ul>
+                )}
                 <a class="pcard__cta" href={`/contact/?product=${p.slug}#enquiry`}>
-                  Enquire about {p.title.split(/[,&]/)[0].trim()}
+                  Enquire about {p.short ?? p.title.split(/[,&]/)[0].trim()}
                   <Icon name="ArrowUpRight" size={16} />
                 </a>
               </div>
@@ -94,6 +138,122 @@ const subnav = [
         }
       </div>
     </div>
+  </section>
+
+  <!-- Every product type, with images -->
+  <section class="section section--tight types" id="types" aria-labelledby="types-title" data-types>
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Product types</p>
+          <h2 id="types-title" class="h2" data-reveal style="--d:80ms">Explore Every Product Type</h2>
+        </div>
+        <p class="lead muted" data-reveal style="--d:160ms">
+          {typeCount} product types across our full range of bolts, studs, anchors, nuts, washers, screws and U-bolts.
+          Select a type to see it larger and send an enquiry for it.
+        </p>
+      </div>
+
+      <div class="types__tabs" role="tablist" aria-label="Product ranges" data-types-tabs>
+        {
+          groups.map((g, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${g.id}`}
+              class:list={['types__tab', i === 0 && 'is-active']}
+              aria-controls={`types-${g.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              {g.label}
+              <span class="types__count">{g.items.length}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        groups.map((g, i) => {
+          const grades = [...new Set(g.prods.flatMap((p) => p.specs))];
+          return (
+            <div
+              class:list={['types__panel', i === 0 && 'is-active']}
+              role="tabpanel"
+              id={`types-${g.id}`}
+              aria-labelledby={`tab-${g.id}`}
+              tabindex="0"
+            >
+              <div class="types__head">
+                <h3 class="types__title">{g.label}</h3>
+                {grades.length > 0 && (
+                  <p class="types__grades small">
+                    <span>Grades &amp; finishes:</span> {grades.join(', ')}
+                  </p>
+                )}
+                <a class="types__enquire" href={`/contact/?product=${g.products[0]}#enquiry`}>
+                  Enquire about {g.noun}
+                  <Icon name="ArrowUpRight" size={16} />
+                </a>
+              </div>
+              <ul role="list" class="types__grid" style={`--cols: ${colsFor(g.items.length)}`}>
+                {g.items.map((t) => (
+                  <li>
+                    <a
+                      class="ttile"
+                      href={t.large}
+                      data-type-open
+                      data-label={t.label}
+                      data-product={t.product.slug}
+                      data-product-title={t.product.title}
+                    >
+                      <span class="ttile__media media">
+                        <Photo name={t.image} alt="" sizes="(max-width: 599px) 44vw, (max-width: 1023px) 30vw, 200px" widths={[240, 420]} exact />
+                        <span class="ttile__zoom" aria-hidden="true">
+                          <Icon name="Expand" size={15} />
+                        </span>
+                      </span>
+                      <span class="ttile__name">{t.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <dialog class="tbox" aria-labelledby="tbox-title" data-type-box>
+      <div class="tbox__inner">
+        <div class="tbox__media">
+          <img alt="" width="1200" height="1200" decoding="async" data-tbox-img />
+        </div>
+        <div class="tbox__body">
+          <p class="tbox__product small" data-tbox-product></p>
+          <h3 class="h3 tbox__title" id="tbox-title" data-tbox-title></h3>
+          <p class="small">
+            Supplied in different sizes, materials, grades and finishes. Tell us the size, grade and quantity you need and
+            our team will get back to you with a quotation.
+          </p>
+          <a class="btn btn--primary tbox__cta" href="/contact/#enquiry" data-tbox-enquire>
+            Enquire about this type <Icon name="Send" size={17} class="icon--arrow" />
+          </a>
+          <div class="tbox__nav">
+            <button type="button" class="tbox__btn" data-tbox-prev aria-label="Previous type">
+              <Icon name="ArrowLeft" size={18} />
+            </button>
+            <span class="tbox__pos small" data-tbox-pos aria-live="polite"></span>
+            <button type="button" class="tbox__btn" data-tbox-next aria-label="Next type">
+              <Icon name="ArrowRight" size={18} />
+            </button>
+          </div>
+        </div>
+        <button type="button" class="tbox__close" data-tbox-close aria-label="Close">
+          <Icon name="X" size={20} />
+        </button>
+      </div>
+    </dialog>
   </section>
 
   <!-- Materials & finishes -->
@@ -329,6 +489,43 @@ const subnav = [
   .pcard--lg .pcard__title {
     font-size: 1.55rem;
   }
+  .pcard__types {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .pcard__types :global(.icon) {
+    flex: none;
+    margin-left: auto;
+    color: var(--brand-deep);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .pcard__types:hover {
+    color: var(--brand-deep);
+  }
+  .pcard__types:hover :global(.icon) {
+    transform: translateY(3px);
+  }
+  .pcard__thumbs {
+    display: flex;
+    flex: none;
+  }
+  .pcard__thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--panel);
+  }
+  .pcard__thumb + .pcard__thumb {
+    margin-left: -8px;
+  }
   .pcard__chips {
     display: flex;
     flex-wrap: wrap;
@@ -375,6 +572,334 @@ const subnav = [
     }
   }
 
+  /* Product-type gallery */
+  .types {
+    scroll-margin-top: 96px;
+  }
+  .types .section-head {
+    margin-bottom: clamp(28px, 3.4vw, 44px);
+  }
+  .types__tabs {
+    display: flex;
+    gap: 2px;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: clamp(22px, 3vw, 32px);
+    padding: 5px;
+    border-radius: 999px;
+    background: var(--panel);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .types__tabs::-webkit-scrollbar {
+    display: none;
+  }
+  :global(html:not(.js)) .types__tabs {
+    display: none;
+  }
+  .types__tab {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 12px 10px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 0.25s ease,
+      background-color 0.3s ease;
+  }
+  .types__tab:hover {
+    color: var(--ink);
+    background: #fff;
+  }
+  .types__tab.is-active {
+    color: #fff;
+    background: var(--ink);
+  }
+  .types__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: rgb(17 17 17 / 0.07);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .types__tab.is-active .types__count {
+    background: var(--brand);
+  }
+  :global(html.js) .types__panel:not(.is-active) {
+    display: none;
+  }
+  .types__panel + .types__panel {
+    margin-top: 56px;
+  }
+  :global(html.js) .types__panel + .types__panel {
+    margin-top: 0;
+  }
+  .types__panel:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 8px;
+    border-radius: var(--radius-md);
+  }
+  .types__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 28px;
+    margin-bottom: 20px;
+  }
+  .types__title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  :global(html.js) .types__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .types__grades {
+    color: var(--ink-2);
+  }
+  .types__grades span {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .types__enquire {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .types__enquire :global(.icon) {
+    color: var(--brand-deep);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .types__enquire:hover {
+    color: var(--brand-deep);
+  }
+  .types__enquire:hover :global(.icon) {
+    transform: translate(3px, -3px);
+  }
+  .types__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+    gap: 24px 16px;
+  }
+  @media (min-width: 1000px) {
+    .types__grid {
+      grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+    }
+  }
+  .ttile {
+    display: grid;
+    gap: 12px;
+    color: var(--ink);
+    cursor: zoom-in;
+  }
+  .ttile__media {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 0 1px var(--line);
+    transition: box-shadow 0.4s var(--ease-out);
+  }
+  .ttile__media :global(img) {
+    transition: transform 0.7s var(--ease-out);
+  }
+  .ttile:hover .ttile__media {
+    box-shadow:
+      0 0 0 1px var(--line),
+      var(--shadow-md);
+  }
+  .ttile:hover .ttile__media :global(img) {
+    transform: scale(1.07);
+  }
+  .ttile:focus-visible {
+    outline: none;
+  }
+  .ttile:focus-visible .ttile__media {
+    box-shadow: 0 0 0 2px var(--brand);
+  }
+  .ttile__zoom {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.92);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    transform: scale(0.85);
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s var(--ease-out);
+  }
+  .ttile:hover .ttile__zoom,
+  .ttile:focus-visible .ttile__zoom {
+    opacity: 1;
+    transform: none;
+  }
+  .ttile__name {
+    padding-inline: 2px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  @media (max-width: 599px) {
+    .types__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 12px;
+    }
+    .types__enquire {
+      margin-left: 0;
+    }
+  }
+
+  /* Larger view of a type */
+  .tbox {
+    margin: auto;
+    width: min(940px, calc(100vw - 24px));
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xl);
+    background: #fff;
+    color: var(--text);
+    box-shadow: var(--shadow-lg);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .tbox::backdrop {
+    background: rgb(17 17 17 / 0.66);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .tbox__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .tbox__media {
+    aspect-ratio: 1;
+    max-height: calc(100dvh - 24px);
+    background: radial-gradient(120% 95% at 50% 28%, #fff 0%, #f3f4f6 55%, #e8eaed 100%);
+  }
+  .tbox__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .tbox__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: clamp(24px, 3.4vw, 44px);
+  }
+  .tbox__product {
+    font-weight: 600;
+    color: var(--brand-deep);
+  }
+  .tbox__title {
+    color: var(--ink);
+  }
+  .tbox__cta {
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+  .tbox__nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .tbox__pos {
+    min-width: 64px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .tbox__btn,
+  .tbox__close {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+  }
+  .tbox__btn:hover,
+  .tbox__close:hover {
+    background: var(--panel-2);
+  }
+  .tbox__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgb(255 255 255 / 0.9);
+    box-shadow: var(--shadow-sm);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tbox[open] {
+      animation: tbox-in 0.4s var(--ease-out);
+    }
+    .tbox[open]::backdrop {
+      animation: tbox-fade 0.3s ease;
+    }
+  }
+  @keyframes tbox-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+  @keyframes tbox-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .tbox__inner {
+      grid-template-columns: 1fr;
+    }
+    .tbox__media {
+      aspect-ratio: 4 / 3;
+    }
+    .tbox__body {
+      gap: 12px;
+    }
+  }
+
   /* Materials & finishes */
   .materials__card {
     display: grid;
@@ -400,7 +925,7 @@ const subnav = [
     margin-bottom: 14px;
     font-family: var(--font-display);
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: 600;
     color: var(--on-dark-muted);
   }
   .mat-grid {

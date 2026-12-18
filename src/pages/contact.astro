@@ -68,9 +68,6 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
             <div>
               <p class="info-card__label">Phone / WhatsApp</p>
               <p class="info-card__value"><a href={`tel:${company.phone.tel}`}>{company.phone.display}</a></p>
-              <p class="info-card__value info-card__value--sub">
-                Office: <a href={`tel:${company.landline.tel}`}>{company.landline.display}</a>
-              </p>
               <a class="link-u info-card__link" href={company.whatsapp.url} target="_blank" rel="noopener">
                 Message on WhatsApp <Icon name="ArrowUpRight" size={15} />
               </a>
@@ -185,14 +182,6 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
   }
   .info-card__value a:hover {
     color: var(--brand-deep);
-  }
-  .info-card__value--sub {
-    margin-top: 4px;
-    font-size: 0.98rem;
-    color: var(--muted);
-  }
-  .info-card__value--sub a {
-    color: var(--ink);
   }
   .info-card__link {
     margin-top: 12px;

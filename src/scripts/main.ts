@@ -1,9 +1,10 @@
 import { initReveal, initCounters, initTimeline } from './motion';
-import { initHeader, initMobileMenu } from './nav';
+import { initHeader, initMobileMenu, initWaFab } from './nav';
 import { initSliders } from './slider';
 import { initForms } from './form';
 import { initScrollSpy } from './scrollspy';
 import { initHeroFx } from './hero-fx';
+import { initTypes } from './types';
 
 type Cleanup = () => void;
 let cleanups: Cleanup[] = [];
@@ -13,6 +14,7 @@ function setup() {
   cleanups = [
     initHeader(),
     initMobileMenu(),
+    initWaFab(),
     initReveal(),
     initCounters(),
     initTimeline(),
@@ -20,6 +22,7 @@ function setup() {
     initForms(),
     initScrollSpy(),
     initHeroFx(),
+    initTypes(),
   ];
 }
 

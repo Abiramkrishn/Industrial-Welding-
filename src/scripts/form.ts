@@ -3,7 +3,7 @@
  * - inline validation with friendly messages
  * - drag & drop file field ([data-dropzone])
  * - time-trap + honeypot fields for spam protection
- * - ?product=<slug> preselects the product/service select
+ * - ?product=<slug> preselects the product/service select; ?type=<name> starts the message
  */
 const MAX_FILE_MB = 10;
 const ALLOWED_EXT = ['pdf', 'dwg', 'dxf', 'step', 'stp', 'jpg', 'jpeg', 'png', 'zip'];
@@ -138,6 +138,10 @@ export function initForms(): () => void {
       const opt = select && [...select.options].find((o) => o.dataset.slug === preselect);
       if (select && opt) select.value = opt.value;
     }
+    // ?type=<product type> (from the product-type gallery) starts the message
+    const typeName = params.get('type');
+    const message = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (typeName && message && !message.value) message.value = `Product type: ${typeName.slice(0, 120)}\nSize, grade and quantity: `;
 
     const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
       'input:not([type="hidden"]):not([tabindex="-1"]), textarea, select',
@@ -204,7 +208,7 @@ export function initForms(): () => void {
         const msg = err instanceof Error && err.message !== 'Failed to fetch' ? err.message : '';
         setStatus(
           'error',
-          `${msg ? msg + ' ' : ''}We couldn't send your enquiry right now. Please call or WhatsApp us on +971 56 822 9717, or email aqaasharjah@gmail.com.`,
+          `${msg ? msg + ' ' : ''}We couldn't send your enquiry right now. Please call or WhatsApp us on +971 56 822 9717, or email sales@aqaaeng.com.`,
         );
       }
     };

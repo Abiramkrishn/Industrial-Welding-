@@ -97,8 +97,13 @@ const industriesB = [...industries.slice(3), ...industries.slice(0, 3)];
       <ol class="pstack" role="list">
         {
           productCategories.map((p, i) => {
-            const specs = [...new Set(p.related.flatMap((slug) => products.find((x) => x.slug === slug)?.specs ?? []))];
-            const shown = specs.slice(0, 8);
+            const rel = p.related.map((slug) => products.find((x) => x.slug === slug));
+            const grades = [...new Set(rel.flatMap((x) => x?.specs ?? []))];
+            // Categories without grades (e.g. U-bolts) list their product types instead.
+            const useTypes = grades.length === 0;
+            const specs = useTypes ? [...new Set(rel.flatMap((x) => x?.types?.map((t) => t.name) ?? []))] : grades;
+            // Type names are longer than grade codes: fewer chips keep the card to one row on short screens.
+            const shown = specs.slice(0, useTypes ? 5 : 8);
             return (
               <li class:list={['pstack__item', i % 2 ? 'pstack__item--light' : 'pstack__item--dark']} style={`--i:${i}`}>
                 <article class="pcard" aria-labelledby={`pcard-${i}`}>
@@ -114,7 +119,7 @@ const industriesB = [...industries.slice(3), ...industries.slice(0, 3)];
                       <p class="pcard__desc">{p.description}</p>
                       {shown.length > 0 && (
                         <div class="pcard__specs">
-                          <p class="pcard__label">Grades &amp; specifications</p>
+                          <p class="pcard__label">{useTypes ? 'Types' : 'Grades & specifications'}</p>
                           <ul role="list" class="pcard__chips">
                             {shown.map((sp) => <li>{sp}</li>)}
                             {specs.length > shown.length && <li class="pcard__more">+{specs.length - shown.length} more</li>}

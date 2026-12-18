@@ -12,3 +12,6 @@ shots/
 .idea/
 Thumbs.db
 *.local
+
+# Company reference sheets (not for publishing)
+PICTURES/

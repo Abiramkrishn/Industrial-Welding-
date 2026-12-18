@@ -32,19 +32,27 @@
     "license": "Pexels License"
   },
   {
+    "file": "hex-nuts.jpg",
+    "subject": "Pile of black steel hex nuts",
+    "photographer": "Peppered Pixels Design Studio",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-industrial-metal-nuts-for-hardware-projects-29297946/",
+    "license": "Pexels License"
+  },
+  {
+    "file": "flat-washers.jpg",
+    "subject": "Pile of zinc-plated steel flat washers (background colour toned down)",
+    "photographer": "byrev",
+    "source": "Pixabay",
+    "url": "https://pixabay.com/photos/nut-construction-industry-steel-87530/",
+    "license": "Pixabay Content License"
+  },
+  {
     "file": "anchor-bolts.jpg",
     "subject": "Steel column base plate fixed with anchor bolts on a concrete footing",
     "photographer": "Peter Dyllong",
     "source": "Pexels",
     "url": "https://www.pexels.com/photo/industrial-construction-steel-beam-foundation-36449518/",
-    "license": "Pexels License"
-  },
-  {
-    "file": "u-bolts.jpg",
-    "subject": "Steel pipe clamps fixed to a channel with bolts",
-    "photographer": "Pixabay",
-    "source": "Pexels",
-    "url": "https://www.pexels.com/photo/207367/",
     "license": "Pexels License"
   },
   {
@@ -153,11 +161,11 @@
   },
   {
     "file": "concrete-bolts.jpg",
-    "subject": "Masonry drill bits lying on a concrete surface",
-    "photographer": "Barry A",
-    "source": "Unsplash",
-    "url": "https://unsplash.com/photos/UVNwc8drXlk",
-    "license": "Unsplash License"
+    "subject": "Pile of steel expansion anchor bolts with nuts and washers",
+    "photographer": "Bru-nO",
+    "source": "Pixabay",
+    "url": "https://pixabay.com/photos/screws-metal-iron-impact-anchor-2063983/",
+    "license": "Pixabay Content License"
   },
   {
     "file": "steel-stock.jpg",
@@ -209,18 +217,11 @@
   },
   {
     "file": "shear-studs.jpg",
-    "subject": "Ironworker in a welding mask welding on a structural steel beam, sparks",
-    "photographer": "YUAN XU",
-    "source": "Pexels",
-    "url": "https://www.pexels.com/photo/construction-worker-operating-on-steel-structure-40141003/",
-    "license": "Pexels License"
-  },
-  {
-    "file": "construction.jpg",
-    "subject": "Steel portal-frame industrial building under construction, red columns and roof purlins",
-    "photographer": "Phát Võ",
-    "source": "Pexels",
-    "url": "https://www.pexels.com/photo/large-metal-canopy-13261149/",
-    "license": "Pexels License"
+    "subject": "Rows of headed shear studs welded to a steel girder of the new Danube bridge in Linz (cropped)",
+    "photographer": "Isiwal",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Linz_Baustelle_Neue_Donaubr%C3%BCcke_2021_02_24-0002_(02).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 ]

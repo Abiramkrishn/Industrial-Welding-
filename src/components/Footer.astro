@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
         <h2 class="footer__title">Products</h2>
         <ul role="list">
           {
-            productCategories.slice(0, 5).map((p) => (
+            productCategories.map((p) => (
               <li>
                 <a class="link-u" href={p.href}>
                   {p.title}
@@ -55,7 +55,6 @@ const year = new Date().getFullYear();
         <ul role="list" class="footer__contact">
           <li><Icon name="MapPin" size={17} /><span>{company.address.line}, {company.address.city}, UAE</span></li>
           <li><Icon name="Smartphone" size={17} /><a class="link-u" href={`tel:${company.phone.tel}`}>{company.phone.display}</a></li>
-          <li><Icon name="Phone" size={17} /><a class="link-u" href={`tel:${company.landline.tel}`}>{company.landline.display}</a></li>
           <li><Icon name="Mail" size={17} /><a class="link-u" href={`mailto:${company.email}`}>{company.email}</a></li>
         </ul>
       </div>
@@ -75,7 +74,7 @@ const year = new Date().getFullYear();
   .footer {
     position: relative;
     overflow: hidden;
-    padding-top: clamp(64px, 8vw, 104px);
+    padding-top: clamp(56px, min(6vw, 10svh), 96px);
     border-top: 1px solid var(--line);
     /* White through the link columns, warming to a soft brand-red glow behind the wordmark */
     background:

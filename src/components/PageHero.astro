@@ -57,7 +57,7 @@ const { eyebrow, title, subtitle, image, imageAlt, imagePosition = 'center', nex
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     width: var(--hero-w);
-    min-height: clamp(460px, 82svh, 780px);
+    min-height: clamp(460px, calc(100svh - 2 * var(--hero-inset)), 1000px);
     container-type: inline-size;
     margin: var(--hero-inset) auto 0;
     border-radius: var(--r);

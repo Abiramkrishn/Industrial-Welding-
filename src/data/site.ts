@@ -12,16 +12,11 @@ export const company = {
     display: '+971 56 822 9717',
     tel: '+971568229717',
   },
-  /** Office landline (from the business card). */
-  landline: {
-    display: '+971 6 525 3995',
-    tel: '+97165253995',
-  },
   whatsapp: {
     url: 'https://wa.me/971568229717',
     withText: (text: string) => `https://wa.me/971568229717?text=${encodeURIComponent(text)}`,
   },
-  email: 'aqaasharjah@gmail.com',
+  email: 'sales@aqaaeng.com',
   mapQuery: 'Industrial Area 13, Sharjah, United Arab Emirates',
 };
 

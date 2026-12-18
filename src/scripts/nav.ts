@@ -57,6 +57,48 @@ export function initHeader(): () => void {
   };
 }
 
+/** WhatsApp button: kept off the first screen, slides in once the visitor scrolls. */
+export function initWaFab(): () => void {
+  const fab = document.querySelector<HTMLElement>('.wa-fab');
+  if (!fab) return () => {};
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  let threshold = 0;
+  const measure = () => {
+    if (!hero) {
+      threshold = -1;
+      return;
+    }
+    // A quarter of the screen, capped; short pages that barely scroll show it right away
+    const want = Math.min(window.innerHeight * 0.25, 240);
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    threshold = maxScroll < want + 40 ? -1 : want;
+  };
+
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    fab.classList.toggle('is-shown', window.scrollY > threshold);
+  };
+  const onScroll = () => {
+    if (!raf) raf = requestAnimationFrame(update);
+  };
+  const onResize = () => {
+    measure();
+    onScroll();
+  };
+
+  measure();
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onResize);
+  return () => {
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onResize);
+    if (raf) cancelAnimationFrame(raf);
+  };
+}
+
 /** Full-screen mobile menu with focus handling and Escape to close. */
 export function initMobileMenu(): () => void {
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');

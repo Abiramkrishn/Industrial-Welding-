@@ -3,7 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { availableImages } from '../lib/images';
 
-type Credit = { file: string; subject?: string; photographer: string; source: string; url: string; license: string };
+type Credit = {
+  file: string;
+  subject?: string;
+  photographer: string;
+  source: string;
+  url: string;
+  license: string;
+  licenseUrl?: string;
+};
 
 const files = import.meta.glob<{ default: Credit[] }>('/src/data/credits.json', { eager: true });
 const all: Credit[] = Object.values(files)[0]?.default ?? [];
@@ -17,8 +25,8 @@ const credits = all.filter((c) => present.has(c.file.replace(/\.[^.]+$/, '')));
       <p class="eyebrow on-dark">Credits</p>
       <h1 id="cr-title" class="h1">Photo Credits</h1>
       <p>
-        Photographs on this website are used under the Unsplash and Pexels licences. Thank you to the photographers listed
-        below.
+        Photographs on this website are used under the Unsplash, Pexels and Pixabay licences, or under the Creative
+        Commons licence named next to the photo. Thank you to the photographers listed below.
       </p>
     </div>
   </section>
@@ -37,7 +45,13 @@ const credits = all.filter((c) => present.has(c.file.replace(/\.[^.]+$/, '')));
                     {c.source} <Icon name="ArrowUpRight" size={14} />
                   </a>
                 </span>
-                <span class="chip">{c.license}</span>
+                {c.licenseUrl ? (
+                  <a class="chip" href={c.licenseUrl} target="_blank" rel="noopener license">
+                    {c.license}
+                  </a>
+                ) : (
+                  <span class="chip">{c.license}</span>
+                )}
               </li>
             ))}
           </ul>

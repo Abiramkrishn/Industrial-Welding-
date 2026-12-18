@@ -33,7 +33,7 @@ import { services } from '../data/services';
       <input id="ef-phone" name="phone" type="tel" autocomplete="tel" placeholder="+971 5X XXX XXXX" required pattern="[0-9\s\+\(\)\-]{7,20}" data-label="Contact number" data-pattern-message="Please enter a valid phone number." aria-describedby="ef-phone-err" />
       <p class="field__error" id="ef-phone-err" aria-live="polite"></p>
     </div>
-    <div class="field">
+    <div class="field field--full">
       <label for="ef-product">Product / Service Required <span class="req" aria-hidden="true">*</span></label>
       <div class="select">
         <select id="ef-product" name="product" required data-preselect data-label="A product or service" aria-describedby="ef-product-err">

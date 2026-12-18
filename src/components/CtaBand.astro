@@ -63,32 +63,38 @@ const { eyebrow, title, image = 'workshop', imageAlt = 'Metalworking workshop', 
   .cta-band .btn-row {
     margin-top: 6px;
   }
+  /* The photo fades into the band with a mask rather than a dark overlay on top: an overlay and
+     the moving (parallax) photo round to different pixels while scrolling, which let a 1px light
+     line of the photo show along the overlay's edge. With a mask the edge is fully transparent. */
   .cta-band__media {
+    --fade: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(0 0 0 / 0.06) 6%,
+      rgb(0 0 0 / 0.2) 13%,
+      rgb(0 0 0 / 0.42) 21%,
+      rgb(0 0 0 / 0.66) 31%,
+      rgb(0 0 0 / 0.86) 44%,
+      #000 62%
+    );
     position: relative;
     min-height: 360px;
     overflow: hidden;
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
   }
   .cta-band__media :global(.photo) {
     position: absolute;
     inset: 0;
-  }
-  .cta-band__media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, var(--hero) 0%, rgb(22 23 25 / 0.35) 25%, transparent 60%);
-    pointer-events: none;
   }
   @media (max-width: 899px) {
     .cta-band {
       grid-template-columns: 1fr;
     }
     .cta-band__media {
+      --fade: linear-gradient(0deg, transparent 0%, rgb(0 0 0 / 0.2) 12%, rgb(0 0 0 / 0.6) 30%, #000 55%);
       min-height: 260px;
       order: -1;
-    }
-    .cta-band__media::after {
-      background: linear-gradient(0deg, var(--hero) 0%, transparent 55%);
     }
   }
 </style>

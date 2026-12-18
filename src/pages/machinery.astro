@@ -233,7 +233,7 @@ import { quoteHref } from '../data/site';
   }
   .equipment__rows {
     display: grid;
-    gap: clamp(72px, 10vw, 140px);
+    gap: clamp(48px, min(6vw, 9svh), 96px);
   }
   .eq__num {
     font-family: var(--font-display);
@@ -440,7 +440,9 @@ import { quoteHref } from '../data/site';
   .timeline__num {
     font-family: var(--font-display);
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: 600;
+
+
     color: var(--brand-deep);
   }
   .timeline__text {

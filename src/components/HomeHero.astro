@@ -503,7 +503,9 @@ const stats = [
     }
   }
   @media (max-width: 479px) {
-    .hero-stats {
+    /* Set on the hero, not the card: the dark fill, the photo and the card must share one height,
+       or the dark fill ends in a flat step beside the card's rounded corners. */
+    .hero-home {
       --stats-h: 112px;
     }
     .hero-stats__item {

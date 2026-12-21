@@ -403,6 +403,12 @@ const industriesB = [...industries.slice(3), ...industries.slice(0, 3)];
                     <span><small>Email</small>{company.email}</span>
                   </a>
                 </li>
+                <li>
+                  <a href={`mailto:${company.emailAlt}`}>
+                    <span class="icon-tile"><Icon name="Mail" size={18} /></span>
+                    <span><small>Email</small>{company.emailAlt}</span>
+                  </a>
+                </li>
               </ul>
             </div>
           </div>

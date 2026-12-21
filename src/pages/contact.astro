@@ -76,8 +76,9 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
           <li class="info-card info-card--wide" data-reveal>
             <span class="icon-tile"><Icon name="Mail" size={20} /></span>
             <div>
-              <p class="info-card__label">Email Address</p>
+              <p class="info-card__label">Email Addresses</p>
               <p class="info-card__value"><a href={`mailto:${company.email}`}>{company.email}</a></p>
+              <p class="info-card__value"><a href={`mailto:${company.emailAlt}`}>{company.emailAlt}</a></p>
             </div>
           </li>
         </ul>

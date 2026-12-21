@@ -17,6 +17,7 @@ export const company = {
     withText: (text: string) => `https://wa.me/971568229717?text=${encodeURIComponent(text)}`,
   },
   email: 'sales@aqaaeng.com',
+  emailAlt: 'aqaasharjah@gmail.com',
   mapQuery: 'Industrial Area 13, Sharjah, United Arab Emirates',
 };
 

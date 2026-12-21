@@ -69,6 +69,7 @@ const isActive = (href: string) => {
       <div class="mobile-menu__contacts">
         <a href={`tel:${company.phone.tel}`} tabindex="-1"><Icon name="Phone" size={16} /> {company.phone.display}</a>
         <a href={`mailto:${company.email}`} tabindex="-1"><Icon name="Mail" size={16} /> {company.email}</a>
+        <a href={`mailto:${company.emailAlt}`} tabindex="-1"><Icon name="Mail" size={16} /> {company.emailAlt}</a>
         <a href={company.whatsapp.url} target="_blank" rel="noopener" tabindex="-1"
           ><Icon name="WhatsApp" size={16} /> WhatsApp</a
         >

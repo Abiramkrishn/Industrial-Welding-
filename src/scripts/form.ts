@@ -208,7 +208,7 @@ export function initForms(): () => void {
         const msg = err instanceof Error && err.message !== 'Failed to fetch' ? err.message : '';
         setStatus(
           'error',
-          `${msg ? msg + ' ' : ''}We couldn't send your enquiry right now. Please call or WhatsApp us on +971 56 822 9717, or email sales@aqaaeng.com.`,
+          `${msg ? msg + ' ' : ''}We couldn't send your enquiry right now. Please call or WhatsApp us on +971 56 822 9717, or email sales@aqaaeng.com or aqaasharjah@gmail.com.`,
         );
       }
     };

@@ -56,6 +56,7 @@ const year = new Date().getFullYear();
           <li><Icon name="MapPin" size={17} /><span>{company.address.line}, {company.address.city}, UAE</span></li>
           <li><Icon name="Smartphone" size={17} /><a class="link-u" href={`tel:${company.phone.tel}`}>{company.phone.display}</a></li>
           <li><Icon name="Mail" size={17} /><a class="link-u" href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li><Icon name="Mail" size={17} /><a class="link-u" href={`mailto:${company.emailAlt}`}>{company.emailAlt}</a></li>
         </ul>
       </div>
     </div>

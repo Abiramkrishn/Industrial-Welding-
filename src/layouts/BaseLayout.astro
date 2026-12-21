@@ -39,6 +39,7 @@ const jsonLd = {
   email: company.email,
   contactPoint: [
     { '@type': 'ContactPoint', telephone: company.phone.tel, email: company.email, contactType: 'sales' },
+    { '@type': 'ContactPoint', telephone: company.phone.tel, email: company.emailAlt, contactType: 'customer service' },
   ],
   image: ogUrl.toString(),
   address: {
